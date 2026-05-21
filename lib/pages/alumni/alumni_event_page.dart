@@ -214,139 +214,168 @@ class _AlumniEventPageState extends State<AlumniEventPage> {
     return Container(
       decoration: BoxDecoration(
         color: isDarkMode ? const Color(0xFF161B22) : Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: isDarkMode ? Colors.white.withOpacity(0.05) : Colors.grey.shade100),
         boxShadow: [
           BoxShadow(
-            color: theme.colorScheme.primary.withAlpha(13),
-            blurRadius: 20,
-            offset: const Offset(0, 4),
+            color: Colors.black.withOpacity(isDarkMode ? 0.3 : 0.05),
+            blurRadius: 15,
+            offset: const Offset(0, 8),
           ),
         ],
       ),
-      child: Padding(
-        padding: const EdgeInsets.all(12.0),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(20),
         child: Column(
           children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  width: 60,
-                  height: 60,
-                  decoration: BoxDecoration(
-                    color: isDarkMode ? const Color(0xFF0D1117) : const Color(0xFFF0F2F5),
-                    borderRadius: BorderRadius.circular(8),
+            Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Event Icon with soft background
+                  Container(
+                    width: 56,
+                    height: 56,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF008080).withOpacity(0.1),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: Icon(icon, color: const Color(0xFF008080), size: 28),
                   ),
-                  child: Icon(icon, color: const Color(0xFF008080), size: 30),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(title,
-                          style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 16,
-                              color: isDarkMode ? Colors.white : Colors.black)),
-                      const SizedBox(height: 4),
-                      Text('By $organizer',
-                          style: TextStyle(
-                              color: isDarkMode ? Colors.white38 : Colors.grey,
-                              fontSize: 12)),
-                      if (description.isNotEmpty) ...[
-                        const SizedBox(height: 4),
-                        Text(description,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                                color: isDarkMode ? Colors.white54 : Colors.grey.shade600,
-                                fontSize: 12)),
-                      ],
-                    ],
-                  ),
-                ),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: isDarkMode ? const Color(0xFF0D1117) : const Color(0xFFF0F2F5),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Text(date,
-                      style: const TextStyle(
-                          color: Color(0xFF008080),
-                          fontWeight: FontWeight.bold,
-                          fontSize: 10)),
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                Expanded(
-                  child: Row(
-                    children: [
-                      if (location.isNotEmpty) ...[
-                        const Icon(Icons.location_on_outlined, color: Colors.grey, size: 16),
-                        const SizedBox(width: 4),
-                        Expanded(
-                          child: Text(location,
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Expanded(
+                              child: Text(title,
+                                  style: TextStyle(
+                                      fontWeight: FontWeight.w800,
+                                      fontSize: 18,
+                                      letterSpacing: -0.5,
+                                      color: isDarkMode ? Colors.white : Colors.black87)),
+                            ),
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                              decoration: BoxDecoration(
+                                color: const Color(0xFF008080).withOpacity(0.1),
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              child: Text(date,
+                                  style: const TextStyle(
+                                      color: Color(0xFF008080),
+                                      fontWeight: FontWeight.w700,
+                                      fontSize: 11)),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 6),
+                        // Organizer Tag
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                          decoration: BoxDecoration(
+                            color: organizer == 'SSD' ? Colors.blue.withOpacity(0.1) : Colors.purple.withOpacity(0.1),
+                            borderRadius: BorderRadius.circular(6),
+                          ),
+                          child: Text(organizer,
                               style: TextStyle(
-                                  color: isDarkMode ? Colors.white38 : Colors.grey,
+                                  color: organizer == 'SSD' ? Colors.blue : Colors.purple,
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 10)),
+                        ),
+                        if (description.isNotEmpty) ...[
+                          const SizedBox(height: 10),
+                          Text(description,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                  color: isDarkMode ? Colors.white60 : Colors.grey.shade600,
+                                  height: 1.4,
+                                  fontSize: 13)),
+                        ],
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const Divider(height: 1, indent: 16, endIndent: 16),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Row(
+                      children: [
+                        Icon(Icons.location_on_outlined, 
+                            color: isDarkMode ? Colors.white30 : Colors.grey.shade400, size: 18),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Text(location.isEmpty ? 'Main Campus' : location,
+                              style: TextStyle(
+                                  color: isDarkMode ? Colors.white38 : Colors.grey.shade500,
+                                  fontWeight: FontWeight.w500,
                                   fontSize: 12),
                               overflow: TextOverflow.ellipsis),
                         ),
                       ],
-                    ],
+                    ),
                   ),
-                ),
-                // Real-time check: is the current user registered?
-                StreamBuilder<DocumentSnapshot>(
-                  stream: FirebaseFirestore.instance
-                      .collection('events')
-                      .doc(eventId)
-                      .collection('registrations')
-                      .doc(currentUid)
-                      .snapshots(),
-                  builder: (context, regSnap) {
-                    final isRegistered = regSnap.data?.exists ?? false;
+                  // Real-time registration button
+                  StreamBuilder<DocumentSnapshot>(
+                    stream: FirebaseFirestore.instance
+                        .collection('events')
+                        .doc(eventId)
+                        .collection('registrations')
+                        .doc(currentUid)
+                        .snapshots(),
+                    builder: (context, regSnap) {
+                      final isRegistered = regSnap.data?.exists ?? false;
 
-                    return SizedBox(
-                      height: 36,
-                      child: ElevatedButton(
-                        onPressed: isRegistered ? null : () => _registerForEvent(eventId),
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: isRegistered
-                              ? (isDarkMode ? Colors.white10 : Colors.white)
-                              : const Color(0xFF008080),
-                          foregroundColor: isRegistered
-                              ? (isDarkMode ? Colors.white70 : Colors.black)
-                              : Colors.white,
-                          elevation: 0,
-                          minimumSize: const Size(0, 36),
-                          padding: const EdgeInsets.symmetric(horizontal: 16),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(8),
-                            side: isRegistered
-                                ? BorderSide(color: isDarkMode ? Colors.white10 : Colors.grey.shade300)
-                                : BorderSide.none,
+                      return AnimatedContainer(
+                        duration: const Duration(milliseconds: 300),
+                        child: ElevatedButton(
+                          onPressed: isRegistered ? null : () => _registerForEvent(eventId),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: isRegistered
+                                ? (isDarkMode ? Colors.white.withOpacity(0.05) : Colors.grey.shade50)
+                                : const Color(0xFF008080),
+                            foregroundColor: isRegistered
+                                ? (isDarkMode ? Colors.white38 : Colors.grey.shade600)
+                                : Colors.white,
+                            elevation: isRegistered ? 0 : 4,
+                            shadowColor: const Color(0xFF008080).withOpacity(0.4),
+                            minimumSize: const Size(100, 38),
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                              side: isRegistered
+                                  ? BorderSide(color: isDarkMode ? Colors.white10 : Colors.grey.shade200)
+                                  : BorderSide.none,
+                            ),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              if (isRegistered)
+                                Icon(Icons.check_circle_rounded, 
+                                    color: Colors.teal.shade400, size: 16),
+                              if (isRegistered)
+                                const SizedBox(width: 6),
+                              Text(isRegistered ? 'Registered' : 'Register Now',
+                                  style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
+                            ],
                           ),
                         ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            if (isRegistered)
-                              const Icon(Icons.check_circle, color: Color(0xFF008080), size: 16),
-                            if (isRegistered)
-                              const SizedBox(width: 4),
-                            Text(isRegistered ? 'Registered' : 'Register'),
-                          ],
-                        ),
-                      ),
-                    );
-                  },
-                ),
-              ],
+                      );
+                    },
+                  ),
+                ],
+              ),
             ),
           ],
         ),
