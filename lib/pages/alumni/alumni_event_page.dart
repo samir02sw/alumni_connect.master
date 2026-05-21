@@ -98,15 +98,8 @@ class _AlumniEventPageState extends State<AlumniEventPage> {
       backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        title: const Text('Events', style: TextStyle(fontWeight: FontWeight.bold)),
+        title: const Text('Events', style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: -0.5)),
         centerTitle: true,
-        actions: [
-          IconButton(
-            icon: Icon(Icons.notifications_none,
-                color: isDarkMode ? Colors.white : Colors.black),
-            onPressed: () {},
-          ),
-        ],
       ),
       body: StreamBuilder<QuerySnapshot>(
         stream: FirebaseFirestore.instance
@@ -212,173 +205,218 @@ class _AlumniEventPageState extends State<AlumniEventPage> {
     final currentUid = FirebaseAuth.instance.currentUser?.uid ?? '';
 
     return Container(
+      margin: const EdgeInsets.only(bottom: 24),
       decoration: BoxDecoration(
         color: isDarkMode ? const Color(0xFF161B22) : Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: isDarkMode ? Colors.white.withOpacity(0.05) : Colors.grey.shade100),
+        borderRadius: BorderRadius.circular(28),
+        border: Border.all(
+          color: isDarkMode ? Colors.white.withOpacity(0.05) : Colors.grey.shade100,
+          width: 1,
+        ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(isDarkMode ? 0.3 : 0.05),
-            blurRadius: 15,
+            color: Colors.black.withOpacity(isDarkMode ? 0.4 : 0.04),
+            blurRadius: 20,
             offset: const Offset(0, 8),
           ),
         ],
       ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(20),
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(16.0),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Event Icon with soft background
-                  Container(
-                    width: 56,
-                    height: 56,
-                    decoration: BoxDecoration(
-                      color: const Color(0xFF008080).withOpacity(0.1),
-                      borderRadius: BorderRadius.circular(14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(20.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // High-End Icon Badge
+                    Container(
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF008080).withOpacity(0.08),
+                        borderRadius: BorderRadius.circular(18),
+                      ),
+                      child: Icon(icon, color: const Color(0xFF008080), size: 24),
                     ),
-                    child: Icon(icon, color: const Color(0xFF008080), size: 28),
-                  ),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Expanded(
-                              child: Text(title,
-                                  style: TextStyle(
-                                      fontWeight: FontWeight.w800,
-                                      fontSize: 18,
-                                      letterSpacing: -0.5,
-                                      color: isDarkMode ? Colors.white : Colors.black87)),
-                            ),
-                            Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                              decoration: BoxDecoration(
-                                color: const Color(0xFF008080).withOpacity(0.1),
-                                borderRadius: BorderRadius.circular(10),
-                              ),
-                              child: Text(date,
-                                  style: const TextStyle(
-                                      color: Color(0xFF008080),
-                                      fontWeight: FontWeight.w700,
-                                      fontSize: 11)),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 6),
-                        // Organizer Tag
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                          decoration: BoxDecoration(
-                            color: organizer == 'SSD' ? Colors.blue.withOpacity(0.1) : Colors.purple.withOpacity(0.1),
-                            borderRadius: BorderRadius.circular(6),
-                          ),
-                          child: Text(organizer,
+                    const SizedBox(width: 16),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(title,
                               style: TextStyle(
-                                  color: organizer == 'SSD' ? Colors.blue : Colors.purple,
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 10)),
-                        ),
-                        if (description.isNotEmpty) ...[
+                                  fontWeight: FontWeight.w900,
+                                  fontSize: 18,
+                                  height: 1.2,
+                                  letterSpacing: -0.6,
+                                  color: isDarkMode ? Colors.white : Colors.black87)),
                           const SizedBox(height: 10),
-                          Text(description,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                  color: isDarkMode ? Colors.white60 : Colors.grey.shade600,
-                                  height: 1.4,
-                                  fontSize: 13)),
-                        ],
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const Divider(height: 1, indent: 16, endIndent: 16),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Row(
-                      children: [
-                        Icon(Icons.location_on_outlined, 
-                            color: isDarkMode ? Colors.white30 : Colors.grey.shade400, size: 18),
-                        const SizedBox(width: 6),
-                        Expanded(
-                          child: Text(location.isEmpty ? 'Main Campus' : location,
-                              style: TextStyle(
-                                  color: isDarkMode ? Colors.white38 : Colors.grey.shade500,
-                                  fontWeight: FontWeight.w500,
-                                  fontSize: 12),
-                              overflow: TextOverflow.ellipsis),
-                        ),
-                      ],
-                    ),
-                  ),
-                  // Real-time registration button
-                  StreamBuilder<DocumentSnapshot>(
-                    stream: FirebaseFirestore.instance
-                        .collection('events')
-                        .doc(eventId)
-                        .collection('registrations')
-                        .doc(currentUid)
-                        .snapshots(),
-                    builder: (context, regSnap) {
-                      final isRegistered = regSnap.data?.exists ?? false;
-
-                      return AnimatedContainer(
-                        duration: const Duration(milliseconds: 300),
-                        child: ElevatedButton(
-                          onPressed: isRegistered ? null : () => _registerForEvent(eventId),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: isRegistered
-                                ? (isDarkMode ? Colors.white.withOpacity(0.05) : Colors.grey.shade50)
-                                : const Color(0xFF008080),
-                            foregroundColor: isRegistered
-                                ? (isDarkMode ? Colors.white38 : Colors.grey.shade600)
-                                : Colors.white,
-                            elevation: isRegistered ? 0 : 4,
-                            shadowColor: const Color(0xFF008080).withOpacity(0.4),
-                            minimumSize: const Size(100, 38),
-                            padding: const EdgeInsets.symmetric(horizontal: 16),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
-                              side: isRegistered
-                                  ? BorderSide(color: isDarkMode ? Colors.white10 : Colors.grey.shade200)
-                                  : BorderSide.none,
+                          SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            child: Row(
+                              children: [
+                                _buildMetadataChip(
+                                  label: organizer.toUpperCase(),
+                                  color: organizer == 'SSD' ? Colors.blue : Colors.purple,
+                                  isDarkMode: isDarkMode,
+                                ),
+                                const SizedBox(width: 8),
+                                _buildMetadataChip(
+                                  label: date,
+                                  icon: Icons.calendar_today_rounded,
+                                  color: const Color(0xFF008080),
+                                  isDarkMode: isDarkMode,
+                                ),
+                              ],
                             ),
                           ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              if (isRegistered)
-                                Icon(Icons.check_circle_rounded, 
-                                    color: Colors.teal.shade400, size: 16),
-                              if (isRegistered)
-                                const SizedBox(width: 6),
-                              Text(isRegistered ? 'Registered' : 'Register Now',
-                                  style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
-                            ],
-                          ),
-                        ),
-                      );
-                    },
-                  ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                if (description.isNotEmpty) ...[
+                  const SizedBox(height: 16),
+                  Text(description,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                          color: isDarkMode ? Colors.white54 : Colors.grey.shade600,
+                          height: 1.5,
+                          fontSize: 13.5)),
                 ],
+              ],
+            ),
+          ),
+          // Bottom Navigation-Style Action Bar
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            decoration: BoxDecoration(
+              color: isDarkMode ? Colors.white.withOpacity(0.02) : Colors.grey.shade50,
+              borderRadius: const BorderRadius.only(
+                bottomLeft: Radius.circular(28),
+                bottomRight: Radius.circular(28),
               ),
             ),
+            child: Row(
+              children: [
+                Icon(Icons.location_on_rounded, 
+                    color: Colors.grey.shade400, size: 16),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(location.isEmpty ? 'Main Campus' : location,
+                      style: TextStyle(
+                          color: Colors.grey.shade500,
+                          fontWeight: FontWeight.w600,
+                          fontSize: 12.5)),
+                ),
+                const SizedBox(width: 8),
+                StreamBuilder<DocumentSnapshot>(
+                  stream: FirebaseFirestore.instance
+                      .collection('events')
+                      .doc(eventId)
+                      .collection('registrations')
+                      .doc(currentUid)
+                      .snapshots(),
+                  builder: (context, regSnap) {
+                    final isRegistered = regSnap.data?.exists ?? false;
+
+                    return AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 300),
+                      child: isRegistered 
+                        ? _buildStatusChip(isDarkMode)
+                        : _buildJoinBtn(eventId),
+                    );
+                  },
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildMetadataChip({required String label, IconData? icon, required Color color, required bool isDarkMode}) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      decoration: BoxDecoration(
+        color: color.withOpacity(0.12),
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (icon != null) ...[
+            Icon(icon, size: 12, color: color),
+            const SizedBox(width: 4),
           ],
+          Text(label,
+              style: TextStyle(
+                  color: color,
+                  fontWeight: FontWeight.w800,
+                  fontSize: 10)),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildStatusChip(bool isDarkMode) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      decoration: BoxDecoration(
+        color: const Color(0xFF008080).withOpacity(0.1),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: const Color(0xFF008080).withOpacity(0.2)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.check_circle_rounded, color: Colors.teal.shade400, size: 16),
+          const SizedBox(width: 6),
+          const Text('GOING', 
+              style: TextStyle(
+                  color: Color(0xFF008080), 
+                  fontWeight: FontWeight.w900, 
+                  fontSize: 11.5,
+                  letterSpacing: 0.5)),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildJoinBtn(String eventId) {
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(14),
+        gradient: const LinearGradient(
+          colors: [Color(0xFF008080), Color(0xFF00BFB2)],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
         ),
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xFF008080).withOpacity(0.3),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: ElevatedButton(
+        onPressed: () => _registerForEvent(eventId),
+        style: ElevatedButton.styleFrom(
+          backgroundColor: Colors.transparent,
+          foregroundColor: Colors.white,
+          elevation: 0,
+          minimumSize: const Size(100, 42),
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        ),
+        child: const Text('JOIN', 
+            style: TextStyle(fontWeight: FontWeight.w900, fontSize: 13, letterSpacing: 0.5)),
       ),
     );
   }

@@ -89,97 +89,41 @@ class _AddExperiencePageState extends State<AddExperiencePage> {
       appBar: AppBar(
         automaticallyImplyLeading: false,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back, color: isDarkMode ? Colors.white : Colors.black),
+          icon: Icon(Icons.arrow_back_ios_new_rounded, color: isDarkMode ? Colors.white : Colors.black, size: 20),
           onPressed: () => Navigator.of(context).pop(),
         ),
-        title: const Text('Add New Experience', style: TextStyle(fontWeight: FontWeight.bold)),
+        title: const Text('New Experience', style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: -0.5)),
         centerTitle: true,
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: Text('Cancel', style: TextStyle(color: isDarkMode ? Colors.white70 : Colors.black54)),
-          ),
-        ],
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16.0),
+        padding: const EdgeInsets.all(24.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Title', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: isDarkMode ? Colors.white : Colors.black87)),
-            const SizedBox(height: 8),
-            TextField(
-              controller: _titleController,
-              style: TextStyle(color: theme.textTheme.bodyLarge?.color),
-              decoration: InputDecoration(
-                hintText: 'e.g., Senior Developer at Google',
-                hintStyle: const TextStyle(color: Colors.grey),
-                filled: true,
-                fillColor: isDarkMode ? const Color(0xFF161B22) : const Color(0xFFF5F5F5),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(16.0),
-                  borderSide: BorderSide.none,
-                ),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(16.0),
-                  borderSide: const BorderSide(color: Colors.transparent),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(16.0),
-                  borderSide: BorderSide(color: theme.colorScheme.primary.withOpacity(0.5), width: 2),
-                ),
-                contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
-              ),
+            _buildSectionHeader(context, 'Post Details', Icons.edit_note_rounded),
+            const SizedBox(height: 16),
+            _buildInputField(
+              context, 
+              label: 'Experience Title', 
+              hint: 'e.g., Senior Developer at Google', 
+              controller: _titleController
             ),
-            const SizedBox(height: 24),
-            Text('Description', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: isDarkMode ? Colors.white : Colors.black87)),
-            const SizedBox(height: 8),
-            TextField(
+            const SizedBox(height: 20),
+            _buildInputField(
+              context, 
+              label: 'Story / Description', 
+              hint: 'Share your achievements, learnings, or insights...', 
               controller: _descriptionController,
-              style: TextStyle(color: theme.textTheme.bodyLarge?.color),
-              maxLines: 5,
-              decoration: InputDecoration(
-                hintText: 'Share details about your role, achievements, or learnings...',
-                hintStyle: const TextStyle(color: Colors.grey),
-                filled: true,
-                fillColor: isDarkMode ? const Color(0xFF161B22) : const Color(0xFFF5F5F5),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(16.0),
-                  borderSide: BorderSide.none,
-                ),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(16.0),
-                  borderSide: const BorderSide(color: Colors.transparent),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(16.0),
-                  borderSide: BorderSide(color: theme.colorScheme.primary.withOpacity(0.5), width: 2),
-                ),
-                contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
-              ),
+              maxLines: 6
             ),
-            const SizedBox(height: 24),
-            Text('Media', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: isDarkMode ? Colors.white : Colors.black87)),
-            const SizedBox(height: 8),
+            const SizedBox(height: 32),
+            _buildSectionHeader(context, 'Media & Attachments', Icons.collections_rounded),
+            const SizedBox(height: 16),
             _buildMediaUpload(context),
             const SizedBox(height: 16),
-            _buildMediaGrid(context),
-            const SizedBox(height: 24),
-            ElevatedButton(
-              onPressed: _submitExperience,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: theme.colorScheme.primary,
-                foregroundColor: Colors.white,
-                elevation: 8,
-                shadowColor: theme.colorScheme.primary.withOpacity(0.4),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                padding: const EdgeInsets.symmetric(vertical: 16),
-                minimumSize: const Size(double.infinity, 50),
-              ),
-              child: const Text('Submit Experience', style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold)),
-            ),
+            if (_selectedImages.isNotEmpty) _buildMediaGrid(context),
+            const SizedBox(height: 40),
+            _buildSubmitButton(context),
           ],
         ),
       ),
@@ -190,38 +134,96 @@ class _AddExperiencePageState extends State<AddExperiencePage> {
     );
   }
 
+  Widget _buildSectionHeader(BuildContext context, String title, IconData icon) {
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+    return Row(
+      children: [
+        Container(
+          padding: const EdgeInsets.all(8),
+          decoration: BoxDecoration(
+            color: const Color(0xFF008080).withOpacity(0.1),
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Icon(icon, color: const Color(0xFF008080), size: 18),
+        ),
+        const SizedBox(width: 12),
+        Text(title, 
+            style: TextStyle(
+                fontSize: 16, 
+                fontWeight: FontWeight.w800, 
+                color: isDarkMode ? Colors.white : Colors.black87)),
+      ],
+    );
+  }
+
+  Widget _buildInputField(BuildContext context, {required String label, required String hint, required TextEditingController controller, int maxLines = 1}) {
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(left: 4, bottom: 8),
+          child: Text(label, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: isDarkMode ? Colors.white60 : Colors.grey.shade700)),
+        ),
+        TextField(
+          controller: controller,
+          maxLines: maxLines,
+          style: TextStyle(color: isDarkMode ? Colors.white : Colors.black87, fontSize: 15),
+          decoration: InputDecoration(
+            hintText: hint,
+            hintStyle: TextStyle(color: isDarkMode ? Colors.white24 : Colors.grey.shade400, fontSize: 14),
+            filled: true,
+            fillColor: isDarkMode ? const Color(0xFF161B22) : Colors.grey.shade50,
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(16.0),
+              borderSide: BorderSide(color: isDarkMode ? Colors.white10 : Colors.grey.shade200),
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(16.0),
+              borderSide: BorderSide(color: isDarkMode ? Colors.white10 : Colors.grey.shade200),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(16.0),
+              borderSide: const BorderSide(color: Color(0xFF008080), width: 1.5),
+            ),
+            contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+          ),
+        ),
+      ],
+    );
+  }
+
   Widget _buildMediaUpload(BuildContext context) {
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
-    return Container(
-      decoration: BoxDecoration(
-        color: isDarkMode ? const Color(0xFF161B22) : Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: Theme.of(context).colorScheme.primary.withOpacity(0.05),
-            blurRadius: 20,
-            offset: const Offset(0, 4),
+    return GestureDetector(
+      onTap: _pickImage,
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(32),
+        decoration: BoxDecoration(
+          color: isDarkMode ? const Color(0xFF161B22) : Colors.grey.shade50,
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(
+            color: isDarkMode ? Colors.white10 : Colors.grey.shade200,
+            style: BorderStyle.solid,
           ),
-        ],
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(24.0),
+        ),
         child: Column(
           children: [
-            Text('Upload Photos/Videos', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: isDarkMode ? Colors.white : Colors.black87)),
-            const SizedBox(height: 8),
-            Text('Showcase your experience with relevant media.', textAlign: TextAlign.center, style: TextStyle(color: isDarkMode ? Colors.white70 : Colors.black54)),
-            const SizedBox(height: 16),
-            ElevatedButton(
-              onPressed: _pickImage,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF008080),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8),
-                ),
+            Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: const Color(0xFF008080).withOpacity(0.1),
+                shape: BoxShape.circle,
               ),
-              child: const Text('Upload', style: TextStyle(color: Colors.white)),
+              child: const Icon(Icons.cloud_upload_outlined, color: Color(0xFF008080), size: 32),
             ),
+            const SizedBox(height: 16),
+            Text('Upload Photos', 
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: isDarkMode ? Colors.white : Colors.black87)),
+            const SizedBox(height: 8),
+            Text('Supported formats: JPG, PNG', 
+                style: TextStyle(fontSize: 12, color: isDarkMode ? Colors.white38 : Colors.grey.shade500)),
           ],
         ),
       ),
@@ -229,39 +231,54 @@ class _AddExperiencePageState extends State<AddExperiencePage> {
   }
 
   Widget _buildMediaGrid(BuildContext context) {
-    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
-    return GridView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 3,
-        crossAxisSpacing: 8,
-        mainAxisSpacing: 8,
-      ),
-      itemCount: _selectedImages.length + 1,
-      itemBuilder: (context, index) {
-        if (index == _selectedImages.length) {
-          return GestureDetector(
-            onTap: _pickImage,
-            child: Container(
-              decoration: BoxDecoration(
-                color: isDarkMode ? const Color(0xFF161B22) : const Color(0xFFF5F5F5),
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: Theme.of(context).colorScheme.primary.withOpacity(0.2), width: 1),
-              ),
-              child: Icon(Icons.add_photo_alternate_outlined, color: isDarkMode ? Colors.white54 : Colors.grey, size: 40),
-            ),
+    return Padding(
+      padding: const EdgeInsets.only(top: 16),
+      child: GridView.builder(
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 3,
+          crossAxisSpacing: 12,
+          mainAxisSpacing: 12,
+        ),
+        itemCount: _selectedImages.length,
+        itemBuilder: (context, index) {
+          return ClipRRect(
+            borderRadius: BorderRadius.circular(12),
+            child: kIsWeb 
+                ? Image.network(_selectedImages[index], fit: BoxFit.cover) 
+                : Image.file(File(_selectedImages[index]), fit: BoxFit.cover),
           );
-        }
-        
-        final imagePath = _selectedImages[index];
-        return ClipRRect(
-          borderRadius: BorderRadius.circular(12),
-          child: kIsWeb 
-              ? Image.network(imagePath, fit: BoxFit.cover) 
-              : Image.file(File(imagePath), fit: BoxFit.cover),
-        );
-      },
+        },
+      ),
+    );
+  }
+
+  Widget _buildSubmitButton(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xFF008080).withOpacity(0.3),
+            blurRadius: 20,
+            offset: const Offset(0, 10),
+          ),
+        ],
+      ),
+      child: ElevatedButton(
+        onPressed: _submitExperience,
+        style: ElevatedButton.styleFrom(
+          backgroundColor: const Color(0xFF008080),
+          foregroundColor: Colors.white,
+          padding: const EdgeInsets.symmetric(vertical: 18),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          elevation: 0,
+        ),
+        child: const Text('Publish Experience', 
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, letterSpacing: 0.5)),
+      ),
     );
   }
 }

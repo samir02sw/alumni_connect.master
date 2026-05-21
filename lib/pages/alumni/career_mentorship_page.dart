@@ -87,18 +87,22 @@ class _CareerMentorshipPageState extends State<CareerMentorshipPage>
       appBar: AppBar(
         automaticallyImplyLeading: false,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back,
-              color: isDarkMode ? Colors.white : Colors.black),
+          icon: Icon(Icons.arrow_back_ios_new_rounded,
+              color: isDarkMode ? Colors.white : Colors.black, size: 20),
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: Text(_pageTitle,
-            style: const TextStyle(fontWeight: FontWeight.bold)),
+            style: const TextStyle(fontWeight: FontWeight.w800, letterSpacing: -0.5)),
         centerTitle: true,
         bottom: TabBar(
           controller: _tabController,
           indicatorColor: const Color(0xFF008080),
+          indicatorWeight: 3,
+          indicatorSize: TabBarIndicatorSize.label,
           labelColor: const Color(0xFF008080),
-          unselectedLabelColor: isDarkMode ? Colors.white70 : Colors.grey,
+          labelStyle: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15),
+          unselectedLabelColor: isDarkMode ? Colors.white30 : Colors.grey.shade400,
+          unselectedLabelStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15),
           tabs: const [
             Tab(text: 'Career'),
             Tab(text: 'Mentorship'),
@@ -218,12 +222,16 @@ class _CareerMentorshipPageState extends State<CareerMentorshipPage>
 
   Widget _buildSectionHeader(BuildContext context, String title) {
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
-    return Text(
-      title,
-      style: TextStyle(
-        fontSize: 18,
-        fontWeight: FontWeight.bold,
-        color: isDarkMode ? Colors.white : Colors.black87,
+    return Padding(
+      padding: const EdgeInsets.only(left: 4, bottom: 4),
+      child: Text(
+        title,
+        style: TextStyle(
+          fontSize: 18,
+          fontWeight: FontWeight.w800,
+          letterSpacing: -0.3,
+          color: isDarkMode ? Colors.white : Colors.black87,
+        ),
       ),
     );
   }
@@ -239,74 +247,86 @@ class _CareerMentorshipPageState extends State<CareerMentorshipPage>
     final theme = Theme.of(context);
     final isDarkMode = theme.brightness == Brightness.dark;
     return Container(
-      margin: const EdgeInsets.only(top: 12),
+      margin: const EdgeInsets.only(top: 16),
       decoration: BoxDecoration(
         color: isDarkMode ? const Color(0xFF161B22) : Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: isDarkMode ? Colors.white.withOpacity(0.05) : Colors.grey.shade100),
         boxShadow: [
           BoxShadow(
-            color: theme.colorScheme.primary.withOpacity(0.05),
+            color: Colors.black.withOpacity(isDarkMode ? 0.3 : 0.04),
             blurRadius: 20,
-            offset: const Offset(0, 4),
+            offset: const Offset(0, 10),
           ),
         ],
       ),
-      child: ListTile(
-        contentPadding: const EdgeInsets.all(16),
-        leading: Container(
-          width: 48,
-          height: 48,
-          decoration: BoxDecoration(
-            color: const Color(0xFF008080).withAlpha(20),
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: Icon(logo, color: const Color(0xFF008080)),
-        ),
-        title: Text(title,
-            style: TextStyle(
-                fontWeight: FontWeight.bold,
-                color: isDarkMode ? Colors.white : Colors.black87)),
-        subtitle: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const SizedBox(height: 4),
-            Text(company, style: const TextStyle(color: Color(0xFF008080))),
-            const SizedBox(height: 4),
-            Wrap(
-              spacing: 12,
-              runSpacing: 4,
-              crossAxisAlignment: WrapCrossAlignment.center,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: () {},
+          borderRadius: BorderRadius.circular(24),
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Icon(Icons.location_on_outlined,
-                        size: 14, color: Colors.grey),
-                    const SizedBox(width: 4),
-                    Text(location,
-                        style:
-                            const TextStyle(color: Colors.grey, fontSize: 12)),
-                  ],
+                Container(
+                  width: 52,
+                  height: 52,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF008080).withOpacity(0.1),
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: Icon(logo, color: const Color(0xFF008080), size: 24),
                 ),
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Icon(Icons.payments_outlined,
-                        size: 14, color: Colors.grey),
-                    const SizedBox(width: 4),
-                    Text(salary,
-                        style:
-                            const TextStyle(color: Colors.grey, fontSize: 12)),
-                  ],
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(title,
+                          style: TextStyle(
+                              fontWeight: FontWeight.w800,
+                              fontSize: 16,
+                              color: isDarkMode ? Colors.white : Colors.black87)),
+                      const SizedBox(height: 6),
+                      Text(company, 
+                          style: const TextStyle(
+                              color: Color(0xFF008080), 
+                              fontWeight: FontWeight.w700,
+                              fontSize: 13)),
+                      const SizedBox(height: 12),
+                      Row(
+                        children: [
+                          _buildJobTag(context, Icons.location_on_outlined, location, isDarkMode),
+                          const SizedBox(width: 12),
+                          _buildJobTag(context, Icons.payments_outlined, salary, isDarkMode),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
+                Icon(Icons.arrow_forward_ios_rounded, 
+                    size: 14, color: isDarkMode ? Colors.white24 : Colors.grey.shade400),
               ],
             ),
-          ],
+          ),
         ),
-        trailing:
-            const Icon(Icons.arrow_forward_ios, size: 14, color: Colors.grey),
-        onTap: () {},
       ),
+    );
+  }
+
+  Widget _buildJobTag(BuildContext context, IconData icon, String label, bool isDarkMode) {
+    return Row(
+      children: [
+        Icon(icon, size: 14, color: isDarkMode ? Colors.white30 : Colors.grey.shade400),
+        const SizedBox(width: 4),
+        Text(label,
+            style: TextStyle(
+                color: isDarkMode ? Colors.white30 : Colors.grey.shade600, 
+                fontWeight: FontWeight.w600,
+                fontSize: 11)),
+      ],
     );
   }
 
@@ -320,15 +340,16 @@ class _CareerMentorshipPageState extends State<CareerMentorshipPage>
     final theme = Theme.of(context);
     final isDarkMode = theme.brightness == Brightness.dark;
     return Container(
-      margin: const EdgeInsets.only(top: 12),
+      margin: const EdgeInsets.only(top: 16),
       decoration: BoxDecoration(
         color: isDarkMode ? const Color(0xFF161B22) : Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: isDarkMode ? Colors.white.withOpacity(0.05) : Colors.grey.shade100),
         boxShadow: [
           BoxShadow(
-            color: theme.colorScheme.primary.withOpacity(0.05),
+            color: Colors.black.withOpacity(isDarkMode ? 0.3 : 0.04),
             blurRadius: 20,
-            offset: const Offset(0, 4),
+            offset: const Offset(0, 10),
           ),
         ],
       ),
@@ -336,9 +357,16 @@ class _CareerMentorshipPageState extends State<CareerMentorshipPage>
         padding: const EdgeInsets.all(16.0),
         child: Row(
           children: [
-            CircleAvatar(
-              radius: 30,
-              backgroundImage: NetworkImage(avatarUrl),
+            Container(
+              padding: const EdgeInsets.all(2),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(color: const Color(0xFF008080).withOpacity(0.3), width: 1.5),
+              ),
+              child: CircleAvatar(
+                radius: 32,
+                backgroundImage: NetworkImage(avatarUrl),
+              ),
             ),
             const SizedBox(width: 16),
             Expanded(
@@ -347,16 +375,21 @@ class _CareerMentorshipPageState extends State<CareerMentorshipPage>
                 children: [
                   Text(name,
                       style: TextStyle(
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w800,
                           fontSize: 16,
                           color: isDarkMode ? Colors.white : Colors.black87)),
                   const SizedBox(height: 4),
                   Text(expertise,
                       style: const TextStyle(
-                          color: Color(0xFF008080), fontSize: 13)),
+                          color: Color(0xFF008080), 
+                          fontWeight: FontWeight.w700,
+                          fontSize: 13)),
                   const SizedBox(height: 4),
                   Text(experience,
-                      style: const TextStyle(color: Colors.grey, fontSize: 12)),
+                      style: TextStyle(
+                          color: isDarkMode ? Colors.white30 : Colors.grey.shade500, 
+                          fontWeight: FontWeight.w600,
+                          fontSize: 11)),
                 ],
               ),
             ),
@@ -365,13 +398,15 @@ class _CareerMentorshipPageState extends State<CareerMentorshipPage>
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFF008080),
                 foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(horizontal: 12),
-                minimumSize: const Size(0, 32),
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                minimumSize: const Size(0, 36),
+                elevation: 0,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: BorderRadius.circular(10),
                 ),
               ),
-              child: const Text('Connect', style: TextStyle(fontSize: 12)),
+              child: const Text('Connect', 
+                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
             ),
           ],
         ),
@@ -381,10 +416,10 @@ class _CareerMentorshipPageState extends State<CareerMentorshipPage>
 
   Widget _buildExpertiseGrid(BuildContext context) {
     final categories = [
-      {'name': 'Technology', 'icon': Icons.code},
-      {'name': 'Business', 'icon': Icons.business_center},
-      {'name': 'Design', 'icon': Icons.palette},
-      {'name': 'Healthcare', 'icon': Icons.medical_services},
+      {'name': 'Technology', 'icon': Icons.code_rounded},
+      {'name': 'Business', 'icon': Icons.business_center_rounded},
+      {'name': 'Design', 'icon': Icons.palette_rounded},
+      {'name': 'Healthcare', 'icon': Icons.medical_services_rounded},
     ];
 
     return GridView.builder(
@@ -392,9 +427,9 @@ class _CareerMentorshipPageState extends State<CareerMentorshipPage>
       physics: const NeverScrollableScrollPhysics(),
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
-        crossAxisSpacing: 12,
-        mainAxisSpacing: 12,
-        childAspectRatio: 2.5,
+        crossAxisSpacing: 16,
+        mainAxisSpacing: 16,
+        childAspectRatio: 2.2,
       ),
       itemCount: categories.length,
       itemBuilder: (context, index) {
@@ -402,19 +437,34 @@ class _CareerMentorshipPageState extends State<CareerMentorshipPage>
         return Container(
           decoration: BoxDecoration(
             color: isDarkMode ? const Color(0xFF161B22) : Colors.white,
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(20),
             border: Border.all(
-                color: isDarkMode ? Colors.white10 : Colors.grey.shade200),
+                color: isDarkMode ? Colors.white.withOpacity(0.05) : Colors.grey.shade100),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(isDarkMode ? 0.3 : 0.02),
+                blurRadius: 10,
+                offset: const Offset(0, 4),
+              ),
+            ],
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(categories[index]['icon'] as IconData,
-                  color: const Color(0xFF008080), size: 20),
-              const SizedBox(width: 8),
+              Container(
+                padding: const EdgeInsets.all(6),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF008080).withOpacity(0.1),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Icon(categories[index]['icon'] as IconData,
+                    color: const Color(0xFF008080), size: 18),
+              ),
+              const SizedBox(width: 10),
               Text(categories[index]['name'] as String,
                   style: TextStyle(
-                      fontWeight: FontWeight.w500,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 13,
                       color: isDarkMode ? Colors.white : Colors.black87)),
             ],
           ),

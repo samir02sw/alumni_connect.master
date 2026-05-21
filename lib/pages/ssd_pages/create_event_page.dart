@@ -131,106 +131,103 @@ class _CreateEventPageState extends State<CreateEventPage> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final isDarkMode = theme.brightness == Brightness.dark;
 
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16.0),
-        child: Form(
-          key: _formKey,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _buildTextField(label: 'Event Title', hint: 'Enter the event title', icon: Icons.title, controller: _titleCtrl),
-              _buildDateTimeField(),
-              _buildTextField(label: 'Location', hint: 'Enter the event location or URL', icon: Icons.location_on, controller: _locationCtrl),
-              _buildTextField(
-                label: 'Description',
-                hint: 'Enter the event description',
-                maxLines: 5,
-                icon: Icons.description,
-                controller: _descCtrl,
-              ),
-              const SizedBox(height: 24),
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: _isLoading ? null : _publishEvent,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF008080),
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(vertical: 16),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12.0),
+        padding: const EdgeInsets.all(24.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _buildSectionHeader(context, 'General Information', Icons.info_outline_rounded),
+            const SizedBox(height: 16),
+            _buildFormCard(
+              context,
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _buildModernField(
+                      label: 'Event Title', 
+                      hint: 'e.g., Annual Tech Meetup', 
+                      icon: Icons.title_rounded, 
+                      controller: _titleCtrl
                     ),
-                    textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-                  ),
-                  child: _isLoading
-                      ? const CircularProgressIndicator(color: Colors.white)
-                      : const Text('Publish Event'),
+                    const SizedBox(height: 20),
+                    _buildModernDateTimeField(context),
+                    const SizedBox(height: 20),
+                    _buildModernField(
+                      label: 'Location', 
+                      hint: 'Physical address or Meeting URL', 
+                      icon: Icons.location_on_rounded, 
+                      controller: _locationCtrl
+                    ),
+                    const SizedBox(height: 20),
+                    _buildModernField(
+                      label: 'Description',
+                      hint: 'What is this event about?',
+                      maxLines: 5,
+                      icon: Icons.description_rounded,
+                      controller: _descCtrl,
+                    ),
+                  ],
                 ),
               ),
-            ],
-          ),
+            ),
+            const SizedBox(height: 32),
+            _buildPublishButton(context),
+            const SizedBox(height: 24),
+          ],
         ),
       ),
     );
   }
 
-  Widget _buildDateTimeField() {
+  Widget _buildSectionHeader(BuildContext context, String title, IconData icon) {
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 16.0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text('Date & Time', style: TextStyle(fontWeight: FontWeight.bold, color: isDarkMode ? Colors.white : Colors.black87)),
-          const SizedBox(height: 8),
-          TextFormField(
-            controller: _dateController,
-            readOnly: true,
-            style: TextStyle(color: isDarkMode ? Colors.white : Colors.black),
-            decoration: InputDecoration(
-              hintText: 'Select date and time',
-              hintStyle: TextStyle(color: isDarkMode ? Colors.white38 : Colors.grey.shade500),
-              filled: true,
-              fillColor: isDarkMode ? const Color(0xFF161B22) : Colors.white,
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12.0),
-                borderSide: BorderSide(color: isDarkMode ? Colors.white10 : Colors.grey.shade300),
-              ),
-              enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12.0),
-                borderSide: BorderSide(color: isDarkMode ? Colors.white10 : Colors.grey.shade300),
-              ),
-              prefixIcon: const Icon(Icons.calendar_today, color: Color(0xFF008080)),
-              suffixIcon: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  IconButton(
-                    icon: const Icon(Icons.calendar_today_outlined, color: Color(0xFF008080)),
-                    onPressed: () => _selectDate(context),
-                  ),
-                  IconButton(
-                    icon: const Icon(Icons.access_time_outlined, color: Color(0xFF008080)),
-                    onPressed: () => _selectTime(context),
-                  ),
-                ],
-              ),
-            ),
-            validator: (value) {
-              if (value == null || value.isEmpty) {
-                return 'Please select a date and time';
-              }
-              return null;
-            },
+    return Row(
+      children: [
+        Container(
+          padding: const EdgeInsets.all(8),
+          decoration: BoxDecoration(
+            color: const Color(0xFF008080).withOpacity(0.1),
+            borderRadius: BorderRadius.circular(10),
           ),
-        ],
-      ),
+          child: Icon(icon, color: const Color(0xFF008080), size: 18),
+        ),
+        const SizedBox(width: 12),
+        Text(title, 
+            style: TextStyle(
+                fontSize: 16, 
+                fontWeight: FontWeight.w800, 
+                color: isDarkMode ? Colors.white : Colors.black87)),
+      ],
     );
   }
 
-  Widget _buildTextField({
+  Widget _buildFormCard(BuildContext context, {required Widget child}) {
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+    return Container(
+      padding: const EdgeInsets.all(24),
+      decoration: BoxDecoration(
+        color: isDarkMode ? const Color(0xFF161B22) : Colors.white,
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: isDarkMode ? Colors.white.withOpacity(0.05) : Colors.grey.shade100),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(isDarkMode ? 0.3 : 0.04),
+            blurRadius: 20,
+            offset: const Offset(0, 10),
+          ),
+        ],
+      ),
+      child: child,
+    );
+  }
+
+  Widget _buildModernField({
     required String label,
     required String hint,
     required TextEditingController controller,
@@ -238,56 +235,121 @@ class _CreateEventPageState extends State<CreateEventPage> {
     IconData? icon,
   }) {
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 16.0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(label, style: TextStyle(fontWeight: FontWeight.bold, color: isDarkMode ? Colors.white : Colors.black87)),
-          const SizedBox(height: 8),
-          Container(
-            decoration: BoxDecoration(
-              color: isDarkMode ? const Color(0xFF161B22) : Colors.white,
-              borderRadius: BorderRadius.circular(12.0),
-              border: Border.all(color: isDarkMode ? Colors.white10 : Colors.grey.shade300),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(left: 4, bottom: 8),
+          child: Text(label, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: isDarkMode ? Colors.white60 : Colors.grey.shade700)),
+        ),
+        TextFormField(
+          controller: controller,
+          style: TextStyle(color: isDarkMode ? Colors.white : Colors.black87, fontSize: 15),
+          maxLines: maxLines,
+          decoration: InputDecoration(
+            hintText: hint,
+            hintStyle: TextStyle(color: isDarkMode ? Colors.white24 : Colors.grey.shade400, fontSize: 14),
+            prefixIcon: icon != null ? Icon(icon, color: const Color(0xFF008080).withOpacity(0.6), size: 20) : null,
+            filled: true,
+            fillColor: isDarkMode ? Colors.black26 : Colors.grey.shade50,
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(16.0),
+              borderSide: BorderSide(color: isDarkMode ? Colors.white10 : Colors.grey.shade200),
             ),
-            child: Row(
-              crossAxisAlignment: (maxLines != null && maxLines > 1)
-                  ? CrossAxisAlignment.start
-                  : CrossAxisAlignment.center,
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(16.0),
+              borderSide: BorderSide(color: isDarkMode ? Colors.white10 : Colors.grey.shade200),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(16.0),
+              borderSide: const BorderSide(color: Color(0xFF008080), width: 1.5),
+            ),
+            contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+          ),
+          validator: (value) => (value == null || value.isEmpty) ? 'Required' : null,
+        ),
+      ],
+    );
+  }
+
+  Widget _buildModernDateTimeField(BuildContext context) {
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(left: 4, bottom: 8),
+          child: Text('Date & Time', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: isDarkMode ? Colors.white60 : Colors.grey.shade700)),
+        ),
+        TextFormField(
+          controller: _dateController,
+          readOnly: true,
+          style: TextStyle(color: isDarkMode ? Colors.white : Colors.black87, fontSize: 15),
+          decoration: InputDecoration(
+            hintText: 'Select date and time',
+            hintStyle: TextStyle(color: isDarkMode ? Colors.white24 : Colors.grey.shade400, fontSize: 14),
+            prefixIcon: Icon(Icons.calendar_today_rounded, color: const Color(0xFF008080).withOpacity(0.6), size: 20),
+            suffixIcon: Row(
+              mainAxisSize: MainAxisSize.min,
               children: [
-                if (icon != null)
-                  Padding(
-                    padding: EdgeInsets.only(
-                      left: 12.0,
-                      right: 8.0,
-                      top: (maxLines != null && maxLines > 1) ? 12.0 : 0,
-                    ),
-                    child: Icon(icon, color: const Color(0xFF008080)),
-                  ),
-                Expanded(
-                  child: TextFormField(
-                    controller: controller,
-                    style: TextStyle(color: isDarkMode ? Colors.white : Colors.black),
-                    maxLines: maxLines,
-                    decoration: InputDecoration(
-                      hintText: hint,
-                      hintStyle: TextStyle(color: isDarkMode ? Colors.white38 : Colors.grey.shade500),
-                      border: InputBorder.none,
-                      contentPadding: const EdgeInsets.symmetric(vertical: 12.0, horizontal: 12.0),
-                    ),
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Please enter a value';
-                      }
-                      return null;
-                    },
-                  ),
+                IconButton(
+                  icon: const Icon(Icons.event_rounded, color: Color(0xFF008080), size: 20),
+                  onPressed: () => _selectDate(context),
+                ),
+                IconButton(
+                  icon: const Icon(Icons.access_time_rounded, color: Color(0xFF008080), size: 20),
+                  onPressed: () => _selectTime(context),
                 ),
               ],
             ),
+            filled: true,
+            fillColor: isDarkMode ? Colors.black26 : Colors.grey.shade50,
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(16.0),
+              borderSide: BorderSide(color: isDarkMode ? Colors.white10 : Colors.grey.shade200),
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(16.0),
+              borderSide: BorderSide(color: isDarkMode ? Colors.white10 : Colors.grey.shade200),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(16.0),
+              borderSide: const BorderSide(color: Color(0xFF008080), width: 1.5),
+            ),
+            contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+          ),
+          validator: (value) => (value == null || value.isEmpty) ? 'Required' : null,
+        ),
+      ],
+    );
+  }
+
+  Widget _buildPublishButton(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xFF008080).withOpacity(0.3),
+            blurRadius: 20,
+            offset: const Offset(0, 10),
           ),
         ],
+      ),
+      child: ElevatedButton(
+        onPressed: _isLoading ? null : _publishEvent,
+        style: ElevatedButton.styleFrom(
+          backgroundColor: const Color(0xFF008080),
+          foregroundColor: Colors.white,
+          padding: const EdgeInsets.symmetric(vertical: 18),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          elevation: 0,
+        ),
+        child: _isLoading
+            ? const SizedBox(height: 24, width: 24, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2.5))
+            : const Text('Publish Event', 
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, letterSpacing: 0.5)),
       ),
     );
   }

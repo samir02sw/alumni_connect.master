@@ -207,44 +207,88 @@ class _ProfilePageState extends State<ProfilePage> {
   Widget _buildProfileHeader(bool isDarkMode) {
     return Column(
       children: [
-        Container(
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            border: Border.all(color: const Color(0xFF008080), width: 2),
-          ),
-          child: CircleAvatar(
-            radius: 50,
-            backgroundImage: _imagePath != null 
-                ? (kIsWeb ? NetworkImage(_imagePath!) : FileImage(File(_imagePath!))) as ImageProvider
-                : const NetworkImage('https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=200'),
-          ),
-        ),
-        const SizedBox(height: 16),
-        Text(
-          _name,
-          style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: isDarkMode ? Colors.white : Colors.black87),
-        ),
-        const SizedBox(height: 8),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
+        Stack(
+          alignment: Alignment.bottomRight,
           children: [
-            Chip(
-              label: const Text('ALUMNI', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 10)),
-              backgroundColor: const Color(0xFF008080),
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+            Container(
+              padding: const EdgeInsets.all(4),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: const LinearGradient(
+                  colors: [Color(0xFF008080), Color(0xFF00BFB2)],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: const Color(0xFF008080).withOpacity(0.3),
+                    blurRadius: 15,
+                    offset: const Offset(0, 8),
+                  ),
+                ],
+              ),
+              child: CircleAvatar(
+                radius: 54,
+                backgroundColor: isDarkMode ? const Color(0xFF0D1117) : Colors.white,
+                child: CircleAvatar(
+                  radius: 50,
+                  backgroundImage: _imagePath != null 
+                      ? (kIsWeb ? NetworkImage(_imagePath!) : FileImage(File(_imagePath!))) as ImageProvider
+                      : const NetworkImage('https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=200'),
+                ),
+              ),
             ),
-            const SizedBox(width: 8),
-            Chip(
-              label: Text('CLASS OF $_class', style: TextStyle(color: isDarkMode ? Colors.black87 : Colors.black54, fontWeight: FontWeight.bold, fontSize: 10)),
-              backgroundColor: Colors.yellow[700],
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+            Container(
+              padding: const EdgeInsets.all(4),
+              decoration: const BoxDecoration(
+                color: Color(0xFF008080),
+                shape: BoxShape.circle,
+              ),
+              child: const Icon(Icons.verified, color: Colors.white, size: 18),
             ),
           ],
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 20),
+        Text(
+          _name,
+          style: TextStyle(
+              fontSize: 26, 
+              fontWeight: FontWeight.w800, 
+              letterSpacing: -0.5,
+              color: isDarkMode ? Colors.white : Colors.black87),
+        ),
+        const SizedBox(height: 12),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              decoration: BoxDecoration(
+                color: const Color(0xFF008080).withOpacity(0.1),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: const Text('ALUMNI', 
+                  style: TextStyle(color: Color(0xFF008080), fontWeight: FontWeight.w800, fontSize: 10)),
+            ),
+            const SizedBox(width: 10),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              decoration: BoxDecoration(
+                color: Colors.orange.withOpacity(0.1),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Text('CLASS OF $_class', 
+                  style: const TextStyle(color: Colors.orange, fontWeight: FontWeight.w800, fontSize: 10)),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
         Text(
           _jobTitle,
-          style: TextStyle(fontSize: 16, color: isDarkMode ? Colors.white70 : Colors.black54),
+          style: TextStyle(
+              fontSize: 16, 
+              fontWeight: FontWeight.w500,
+              color: isDarkMode ? Colors.white54 : Colors.grey.shade600),
         ),
       ],
     );
@@ -254,30 +298,44 @@ class _ProfilePageState extends State<ProfilePage> {
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
     final theme = Theme.of(context);
     return Container(
+      width: double.infinity,
       decoration: BoxDecoration(
         color: isDarkMode ? const Color(0xFF161B22) : Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: isDarkMode ? Colors.white.withOpacity(0.05) : Colors.grey.shade100),
         boxShadow: [
           BoxShadow(
-            color: theme.colorScheme.primary.withOpacity(0.05),
+            color: Colors.black.withOpacity(isDarkMode ? 0.3 : 0.03),
             blurRadius: 20,
-            offset: const Offset(0, 4),
+            offset: const Offset(0, 10),
           ),
         ],
       ),
       child: Padding(
-        padding: const EdgeInsets.all(16.0),
+        padding: const EdgeInsets.all(20.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               children: [
-                Icon(icon, color: const Color(0xFF008080), size: 20),
-                const SizedBox(width: 8),
-                Text(title, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: isDarkMode ? Colors.white : Colors.black87)),
+                Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF008080).withOpacity(0.1),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Icon(icon, color: const Color(0xFF008080), size: 20),
+                ),
+                const SizedBox(width: 12),
+                Text(title, 
+                    style: TextStyle(
+                        fontWeight: FontWeight.w800, 
+                        fontSize: 16, 
+                        letterSpacing: -0.2,
+                        color: isDarkMode ? Colors.white : Colors.black87)),
               ],
             ),
-            Divider(height: 24, color: isDarkMode ? Colors.white10 : Colors.grey[200]),
+            const SizedBox(height: 20),
             ...children,
           ],
         ),
@@ -290,9 +348,17 @@ class _ProfilePageState extends State<ProfilePage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(title, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: isDarkMode ? Colors.white : Colors.black87)),
+        Text(title, 
+            style: TextStyle(
+                fontWeight: FontWeight.w700, 
+                fontSize: 15, 
+                color: isDarkMode ? Colors.white : Colors.black87)),
         const SizedBox(height: 4),
-        Text(subtitle, style: TextStyle(color: isDarkMode ? Colors.white70 : Colors.grey, fontSize: 12)),
+        Text(subtitle, 
+            style: TextStyle(
+                color: isDarkMode ? Colors.white38 : Colors.grey.shade600, 
+                height: 1.4,
+                fontSize: 13)),
       ],
     );
   }
@@ -300,16 +366,23 @@ class _ProfilePageState extends State<ProfilePage> {
   Widget _buildContactRow(BuildContext context, IconData icon, String text) {
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+      padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
       decoration: BoxDecoration(
-        color: isDarkMode ? Colors.black26 : Colors.grey[100],
-        borderRadius: BorderRadius.circular(12),
+        color: isDarkMode ? Colors.black26 : Colors.grey.shade50,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: isDarkMode ? Colors.white.withOpacity(0.03) : Colors.grey.shade100),
       ),
       child: Row(
         children: [
-          Icon(icon, color: isDarkMode ? Colors.white54 : Colors.grey, size: 20),
-          const SizedBox(width: 12),
-          Text(text, style: TextStyle(color: isDarkMode ? Colors.white70 : Colors.black87, fontSize: 14)),
+          Icon(icon, color: const Color(0xFF008080).withOpacity(0.6), size: 20),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Text(text, 
+                style: TextStyle(
+                    color: isDarkMode ? Colors.white70 : Colors.black87, 
+                    fontWeight: FontWeight.w500,
+                    fontSize: 14)),
+          ),
         ],
       ),
     );

@@ -118,139 +118,191 @@ class _EditProfilePageState extends State<EditProfilePage> {
       appBar: AppBar(
         automaticallyImplyLeading: false,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back, color: isDarkMode ? Colors.white : Colors.black),
+          icon: Icon(Icons.close_rounded, color: isDarkMode ? Colors.white : Colors.black),
           onPressed: () => Navigator.of(context).pop(),
         ),
-        title: const Text('Edit Profile', style: TextStyle(fontWeight: FontWeight.bold)),
+        title: const Text('Edit Profile', style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: -0.5)),
         centerTitle: true,
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
+        padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 24.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Center(
-              child: GestureDetector(
-                onTap: _pickImage,
-                child: CircleAvatar(
-                  radius: 50,
-                  backgroundColor: isDarkMode ? const Color(0xFF161B22) : Colors.grey[200],
-                  backgroundImage: _imagePath != null 
-                      ? (kIsWeb ? NetworkImage(_imagePath!) : FileImage(File(_imagePath!))) as ImageProvider
-                      : null,
-                  child: _imagePath == null
-                      ? Icon(
-                          Icons.camera_alt_outlined,
-                          color: isDarkMode ? Colors.white54 : Colors.grey,
-                          size: 40,
-                        )
-                      : null,
-                ),
+              child: Stack(
+                alignment: Alignment.bottomRight,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(4),
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: const LinearGradient(
+                        colors: [Color(0xFF008080), Color(0xFF00BFB2)],
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                      ),
+                    ),
+                    child: CircleAvatar(
+                      radius: 54,
+                      backgroundColor: isDarkMode ? const Color(0xFF0D1117) : Colors.white,
+                      child: CircleAvatar(
+                        radius: 50,
+                        backgroundColor: isDarkMode ? const Color(0xFF161B22) : Colors.grey[100],
+                        backgroundImage: _imagePath != null 
+                            ? (kIsWeb ? NetworkImage(_imagePath!) : FileImage(File(_imagePath!))) as ImageProvider
+                            : null,
+                        child: _imagePath == null
+                            ? Icon(Icons.person_rounded, color: isDarkMode ? Colors.white24 : Colors.grey.shade300, size: 50)
+                            : null,
+                      ),
+                    ),
+                  ),
+                  GestureDetector(
+                    onTap: _pickImage,
+                    child: Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: const BoxDecoration(
+                        color: Color(0xFF008080),
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(Icons.camera_alt_rounded, color: Colors.white, size: 20),
+                    ),
+                  ),
+                ],
               ),
             ),
+            const SizedBox(height: 40),
+            _buildSectionHeader(context, 'Basic Information', Icons.person_outline_rounded),
+            const SizedBox(height: 16),
+            _buildModernField(context, label: 'Full Name', hint: 'Dr. Ahmed Khan', controller: _nameController),
+            const SizedBox(height: 16),
+            _buildModernField(context, label: 'Class Year', hint: '2015', controller: _classController),
+            
             const SizedBox(height: 32),
-            _buildTextField(context, label: 'Name', hint: 'Dr. Arslan Khan', controller: _nameController),
-            _buildTextField(context, label: 'Class of', hint: '2015', controller: _classController),
-            const SizedBox(height: 24),
-            _buildSectionHeader(context, 'Education'),
-            _buildTextField(context, label: 'Degree', hint: 'e.g. PhD Computer Science', controller: _degreeController),
-            _buildTextField(context, label: 'Institution', hint: 'e.g. Riphah International University', controller: _institutionController),
-            const SizedBox(height: 24),
-            _buildSectionHeader(context, 'Work Experience'),
-            _buildTextField(context, label: 'Job Title', hint: 'e.g. Senior Lecturer', controller: _jobTitleController),
-            _buildTextField(context, label: 'Company', hint: 'e.g. University of Manchester', controller: _companyController),
-            const SizedBox(height: 24),
-            _buildSectionHeader(context, 'Contact Information'),
-            _buildTextField(context, label: 'Email', hint: 'e.g. arslan.khan@email.com', controller: _emailController),
-            _buildTextField(context, label: 'Phone', hint: 'e.g. +92 300 1234567', controller: _phoneController),
+            _buildSectionHeader(context, 'Education', Icons.school_outlined),
+            const SizedBox(height: 16),
+            _buildModernField(context, label: 'Degree Name', hint: 'PhD Computer Science', controller: _degreeController),
+            const SizedBox(height: 16),
+            _buildModernField(context, label: 'Institution', hint: 'Riphah International University', controller: _institutionController),
+            
             const SizedBox(height: 32),
-            ElevatedButton(
-              onPressed: () {
-                Navigator.of(context).pop({
-                  'name': _nameController.text.isNotEmpty ? _nameController.text : widget.initialName,
-                  'class': _classController.text.isNotEmpty ? _classController.text : widget.initialClass,
-                  'degree': _degreeController.text.isNotEmpty ? _degreeController.text : widget.initialDegree,
-                  'institution': _institutionController.text.isNotEmpty ? _institutionController.text : widget.initialInstitution,
-                  'jobTitle': _jobTitleController.text.isNotEmpty ? _jobTitleController.text : widget.initialJobTitle,
-                  'company': _companyController.text.isNotEmpty ? _companyController.text : widget.initialCompany,
-                  'email': _emailController.text.isNotEmpty ? _emailController.text : widget.initialEmail,
-                  'phone': _phoneController.text.isNotEmpty ? _phoneController.text : widget.initialPhone,
-                  'imagePath': _imagePath,
-                });
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: theme.colorScheme.primary,
-                foregroundColor: Colors.white,
-                elevation: 8,
-                shadowColor: theme.colorScheme.primary.withOpacity(0.4),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                padding: const EdgeInsets.symmetric(vertical: 16),
-                minimumSize: const Size(double.infinity, 50),
-              ),
-              child: const Text('Save Changes', style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold)),
-            ),
-            const SizedBox(height: 12),
-            OutlinedButton(
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-              style: OutlinedButton.styleFrom(
-                padding: const EdgeInsets.symmetric(vertical: 16),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                side: BorderSide(color: isDarkMode ? Colors.white24 : Colors.grey.shade300),
-              ),
-              child: Text('Cancel', style: TextStyle(color: isDarkMode ? Colors.white70 : Colors.black54, fontSize: 18, fontWeight: FontWeight.bold)),
-            ),
+            _buildSectionHeader(context, 'Work Experience', Icons.work_outline_rounded),
+            const SizedBox(height: 16),
+            _buildModernField(context, label: 'Job Title', hint: 'Senior Lecturer', controller: _jobTitleController),
+            const SizedBox(height: 16),
+            _buildModernField(context, label: 'Company', hint: 'University of Manchester', controller: _companyController),
+            
+            const SizedBox(height: 32),
+            _buildSectionHeader(context, 'Contact Details', Icons.alternate_email_rounded),
+            const SizedBox(height: 16),
+            _buildModernField(context, label: 'Email Address', hint: 'arslan.khan@email.com', controller: _emailController),
+            const SizedBox(height: 16),
+            _buildModernField(context, label: 'Phone Number', hint: '+92 300 1234567', controller: _phoneController),
+            
+            const SizedBox(height: 48),
+            _buildSaveButton(context),
+            const SizedBox(height: 32),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildSectionHeader(BuildContext context, String title) {
+  Widget _buildSectionHeader(BuildContext context, String title, IconData icon) {
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 16.0),
-      child: Text(title, style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: isDarkMode ? Colors.white : Colors.black87)),
+    return Row(
+      children: [
+        Container(
+          padding: const EdgeInsets.all(8),
+          decoration: BoxDecoration(
+            color: const Color(0xFF008080).withOpacity(0.1),
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Icon(icon, color: const Color(0xFF008080), size: 18),
+        ),
+        const SizedBox(width: 12),
+        Text(title, 
+            style: TextStyle(
+                fontSize: 16, 
+                fontWeight: FontWeight.w800, 
+                color: isDarkMode ? Colors.white : Colors.black87)),
+      ],
     );
   }
 
-  Widget _buildTextField(BuildContext context, {required String label, required String hint, TextEditingController? controller}) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 16.0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(label, style: TextStyle(fontWeight: FontWeight.bold, color: isDark ? Colors.white70 : Colors.black54)),
-          const SizedBox(height: 8),
-          TextField(
-            controller: controller,
-            style: TextStyle(color: theme.textTheme.bodyLarge?.color),
-            decoration: InputDecoration(
-              hintText: hint,
-              hintStyle: const TextStyle(color: Colors.grey),
-              filled: true,
-              fillColor: isDark ? const Color(0xFF161B22) : const Color(0xFFF5F5F5),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(16.0),
-                borderSide: BorderSide.none,
-              ),
-              enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(16.0),
-                borderSide: const BorderSide(color: Colors.transparent),
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(16.0),
-                borderSide: BorderSide(color: theme.colorScheme.primary.withOpacity(0.5), width: 2),
-              ),
-              contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+  Widget _buildModernField(BuildContext context, {required String label, required String hint, required TextEditingController controller}) {
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(left: 4, bottom: 8),
+          child: Text(label, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: isDarkMode ? Colors.white60 : Colors.grey.shade700)),
+        ),
+        TextField(
+          controller: controller,
+          style: TextStyle(color: isDarkMode ? Colors.white : Colors.black87, fontSize: 15),
+          decoration: InputDecoration(
+            hintText: hint,
+            hintStyle: TextStyle(color: isDarkMode ? Colors.white24 : Colors.grey.shade400, fontSize: 14),
+            filled: true,
+            fillColor: isDarkMode ? const Color(0xFF161B22) : Colors.grey.shade50,
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(16.0),
+              borderSide: BorderSide(color: isDarkMode ? Colors.white10 : Colors.grey.shade200),
             ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(16.0),
+              borderSide: BorderSide(color: isDarkMode ? Colors.white10 : Colors.grey.shade200),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(16.0),
+              borderSide: const BorderSide(color: Color(0xFF008080), width: 1.5),
+            ),
+            contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildSaveButton(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xFF008080).withOpacity(0.3),
+            blurRadius: 20,
+            offset: const Offset(0, 10),
           ),
         ],
+      ),
+      child: ElevatedButton(
+        onPressed: () {
+          Navigator.of(context).pop({
+            'name': _nameController.text.isNotEmpty ? _nameController.text : widget.initialName,
+            'class': _classController.text.isNotEmpty ? _classController.text : widget.initialClass,
+            'degree': _degreeController.text.isNotEmpty ? _degreeController.text : widget.initialDegree,
+            'institution': _institutionController.text.isNotEmpty ? _institutionController.text : widget.initialInstitution,
+            'jobTitle': _jobTitleController.text.isNotEmpty ? _jobTitleController.text : widget.initialJobTitle,
+            'company': _companyController.text.isNotEmpty ? _companyController.text : widget.initialCompany,
+            'email': _emailController.text.isNotEmpty ? _emailController.text : widget.initialEmail,
+            'phone': _phoneController.text.isNotEmpty ? _phoneController.text : widget.initialPhone,
+            'imagePath': _imagePath,
+          });
+        },
+        style: ElevatedButton.styleFrom(
+          backgroundColor: const Color(0xFF008080),
+          foregroundColor: Colors.white,
+          padding: const EdgeInsets.symmetric(vertical: 18),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          elevation: 0,
+        ),
+        child: const Text('Save Changes', 
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, letterSpacing: 0.5)),
       ),
     );
   }

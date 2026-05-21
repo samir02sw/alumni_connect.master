@@ -130,95 +130,165 @@ class _CreateEventPageState extends State<CreateEventPage> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDarkMode = theme.brightness == Brightness.dark;
+
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(16.0),
-      child: Form(
-        key: _formKey,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _buildTextField(context, label: 'Event Title', controller: _titleCtrl),
-            const SizedBox(height: 16),
-            _buildTextField(context, label: 'Event Description', controller: _descCtrl, maxLines: 5),
-            const SizedBox(height: 16),
-            _buildDropdown(context),
-            const SizedBox(height: 16),
-            _buildTextField(context, label: 'Location', controller: _locationCtrl, icon: Icons.location_on_outlined),
-            const SizedBox(height: 16),
-            Row(
-              children: [
-                Expanded(
-                  child: _buildDateTimePicker(
+      padding: const EdgeInsets.all(24.0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _buildSectionHeader(context, 'Post Details', Icons.edit_calendar_rounded),
+          const SizedBox(height: 16),
+          _buildFormCard(
+            context,
+            child: Form(
+              key: _formKey,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _buildModernField(
                     context,
-                    label: 'Date',
-                    controller: _dateController,
-                    onTap: () => _selectDate(context),
-                    icon: Icons.calendar_today_outlined,
+                    label: 'Event Title', 
+                    hint: 'e.g., Alumni Graduation Night', 
+                    controller: _titleCtrl
                   ),
-                ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: _buildDateTimePicker(
+                  const SizedBox(height: 20),
+                  _buildModernDropdown(context),
+                  const SizedBox(height: 20),
+                  _buildModernField(
                     context,
-                    label: 'Time',
-                    controller: _timeController,
-                    onTap: () => _selectTime(context),
-                    icon: Icons.access_time_outlined,
+                    label: 'Location', 
+                    hint: 'Venue name or Online Link', 
+                    icon: Icons.location_on_rounded, 
+                    controller: _locationCtrl
                   ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 32),
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF008080),
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12.0),
+                  const SizedBox(height: 20),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _buildModernDateTimePicker(
+                          context,
+                          label: 'Event Date',
+                          controller: _dateController,
+                          onTap: () => _selectDate(context),
+                          icon: Icons.calendar_today_rounded,
+                        ),
+                      ),
+                      const SizedBox(width: 16),
+                      Expanded(
+                        child: _buildModernDateTimePicker(
+                          context,
+                          label: 'Start Time',
+                          controller: _timeController,
+                          onTap: () => _selectTime(context),
+                          icon: Icons.access_time_rounded,
+                        ),
+                      ),
+                    ],
                   ),
-                  textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-                ),
-                onPressed: _isLoading ? null : _publishEvent,
-                child: _isLoading
-                    ? const CircularProgressIndicator(color: Colors.white)
-                    : const Text('Publish Event'),
+                  const SizedBox(height: 20),
+                  _buildModernField(
+                    context,
+                    label: 'Description', 
+                    hint: 'Describe the event agenda...', 
+                    controller: _descCtrl, 
+                    maxLines: 5
+                  ),
+                ],
               ),
             ),
-          ],
-        ),
+          ),
+          const SizedBox(height: 32),
+          _buildPublishButton(context),
+          const SizedBox(height: 24),
+        ],
       ),
     );
   }
 
-  Widget _buildTextField(BuildContext context, {required String label, required TextEditingController controller, int? maxLines, IconData? icon}) {
+  Widget _buildSectionHeader(BuildContext context, String title, IconData icon) {
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
-    return TextFormField(
-      controller: controller,
-      style: TextStyle(color: isDarkMode ? Colors.white : Colors.black),
-      maxLines: maxLines,
-      decoration: InputDecoration(
-        labelText: label,
-        labelStyle: TextStyle(color: isDarkMode ? Colors.white70 : Colors.grey.shade500),
-        filled: true,
-        fillColor: isDarkMode ? const Color(0xFF161B22) : Colors.white,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12.0),
-          borderSide: BorderSide(color: isDarkMode ? Colors.white10 : Colors.grey.shade300),
+    return Row(
+      children: [
+        Container(
+          padding: const EdgeInsets.all(8),
+          decoration: BoxDecoration(
+            color: const Color(0xFF008080).withOpacity(0.1),
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Icon(icon, color: const Color(0xFF008080), size: 18),
         ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12.0),
-          borderSide: BorderSide(color: isDarkMode ? Colors.white10 : Colors.grey.shade300),
-        ),
-        suffixIcon: icon != null ? Icon(icon, color: isDarkMode ? Colors.white54 : Colors.grey.shade600) : null,
-      ),
-      validator: (value) => (value == null || value.isEmpty) ? 'This field is required' : null,
+        const SizedBox(width: 12),
+        Text(title, 
+            style: TextStyle(
+                fontSize: 16, 
+                fontWeight: FontWeight.w800, 
+                color: isDarkMode ? Colors.white : Colors.black87)),
+      ],
     );
   }
 
-  Widget _buildDateTimePicker(
+  Widget _buildFormCard(BuildContext context, {required Widget child}) {
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+    return Container(
+      padding: const EdgeInsets.all(24),
+      decoration: BoxDecoration(
+        color: isDarkMode ? const Color(0xFF161B22) : Colors.white,
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: isDarkMode ? Colors.white.withOpacity(0.05) : Colors.grey.shade100),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(isDarkMode ? 0.3 : 0.04),
+            blurRadius: 20,
+            offset: const Offset(0, 10),
+          ),
+        ],
+      ),
+      child: child,
+    );
+  }
+
+  Widget _buildModernField(BuildContext context, {required String label, required String hint, required TextEditingController controller, int? maxLines, IconData? icon}) {
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(left: 4, bottom: 8),
+          child: Text(label, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: isDarkMode ? Colors.white60 : Colors.grey.shade700)),
+        ),
+        TextFormField(
+          controller: controller,
+          style: TextStyle(color: isDarkMode ? Colors.white : Colors.black87, fontSize: 15),
+          maxLines: maxLines,
+          decoration: InputDecoration(
+            hintText: hint,
+            hintStyle: TextStyle(color: isDarkMode ? Colors.white24 : Colors.grey.shade400, fontSize: 14),
+            prefixIcon: icon != null ? Icon(icon, color: const Color(0xFF008080).withOpacity(0.6), size: 20) : null,
+            filled: true,
+            fillColor: isDarkMode ? Colors.black26 : Colors.grey.shade50,
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(16.0),
+              borderSide: BorderSide(color: isDarkMode ? Colors.white10 : Colors.grey.shade200),
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(16.0),
+              borderSide: BorderSide(color: isDarkMode ? Colors.white10 : Colors.grey.shade200),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(16.0),
+              borderSide: const BorderSide(color: Color(0xFF008080), width: 1.5),
+            ),
+            contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+          ),
+          validator: (value) => (value == null || value.isEmpty) ? 'Required' : null,
+        ),
+      ],
+    );
+  }
+
+  Widget _buildModernDateTimePicker(
     BuildContext context, {
     required String label,
     required TextEditingController controller,
@@ -226,56 +296,117 @@ class _CreateEventPageState extends State<CreateEventPage> {
     required IconData icon,
   }) {
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
-    return TextFormField(
-      controller: controller,
-      readOnly: true,
-      onTap: onTap,
-      style: TextStyle(color: isDarkMode ? Colors.white : Colors.black),
-      decoration: InputDecoration(
-        labelText: label,
-        labelStyle: TextStyle(color: isDarkMode ? Colors.white70 : Colors.grey.shade500),
-        filled: true,
-        fillColor: isDarkMode ? const Color(0xFF161B22) : Colors.white,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12.0),
-          borderSide: BorderSide(color: isDarkMode ? Colors.white10 : Colors.grey.shade300),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(left: 4, bottom: 8),
+          child: Text(label, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: isDarkMode ? Colors.white60 : Colors.grey.shade700)),
         ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12.0),
-          borderSide: BorderSide(color: isDarkMode ? Colors.white10 : Colors.grey.shade300),
+        TextFormField(
+          controller: controller,
+          readOnly: true,
+          onTap: onTap,
+          style: TextStyle(color: isDarkMode ? Colors.white : Colors.black87, fontSize: 14),
+          decoration: InputDecoration(
+            hintText: 'Select',
+            hintStyle: TextStyle(color: isDarkMode ? Colors.white24 : Colors.grey.shade400, fontSize: 13),
+            prefixIcon: Icon(icon, color: const Color(0xFF008080).withOpacity(0.6), size: 18),
+            filled: true,
+            fillColor: isDarkMode ? Colors.black26 : Colors.grey.shade50,
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(16.0),
+              borderSide: BorderSide(color: isDarkMode ? Colors.white10 : Colors.grey.shade200),
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(16.0),
+              borderSide: BorderSide(color: isDarkMode ? Colors.white10 : Colors.grey.shade200),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(16.0),
+              borderSide: const BorderSide(color: Color(0xFF008080), width: 1.5),
+            ),
+            contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          ),
+          validator: (value) => (value == null || value.isEmpty) ? 'Required' : null,
         ),
-        suffixIcon: Icon(icon, color: isDarkMode ? Colors.white54 : Colors.grey.shade600),
-      ),
+      ],
     );
   }
 
-  Widget _buildDropdown(BuildContext context) {
+  Widget _buildModernDropdown(BuildContext context) {
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
-    return DropdownButtonFormField<String>(
-      value: _selectedDepartment,
-      hint: Text('Select Department', style: TextStyle(color: isDarkMode ? Colors.white70 : Colors.grey)),
-      decoration: InputDecoration(
-        labelText: 'Select Department',
-        labelStyle: TextStyle(color: isDarkMode ? Colors.white70 : Colors.grey.shade500),
-        filled: true,
-        fillColor: isDarkMode ? const Color(0xFF161B22) : Colors.white,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12.0),
-          borderSide: BorderSide(color: isDarkMode ? Colors.white10 : Colors.grey.shade300),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(left: 4, bottom: 8),
+          child: Text('Target Department', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: isDarkMode ? Colors.white60 : Colors.grey.shade700)),
         ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12.0),
-          borderSide: BorderSide(color: isDarkMode ? Colors.white10 : Colors.grey.shade300),
+        DropdownButtonFormField<String>(
+          value: _selectedDepartment,
+          dropdownColor: isDarkMode ? const Color(0xFF0D1117) : Colors.white,
+          borderRadius: BorderRadius.circular(20),
+          style: TextStyle(color: isDarkMode ? Colors.white : Colors.black87, fontSize: 15),
+          decoration: InputDecoration(
+            hintText: 'Select Department',
+            hintStyle: TextStyle(color: isDarkMode ? Colors.white24 : Colors.grey.shade400, fontSize: 14),
+            prefixIcon: Icon(Icons.business_rounded, color: const Color(0xFF008080).withOpacity(0.6), size: 20),
+            filled: true,
+            fillColor: isDarkMode ? Colors.black26 : Colors.grey.shade50,
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(16.0),
+              borderSide: BorderSide(color: isDarkMode ? Colors.white10 : Colors.grey.shade200),
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(16.0),
+              borderSide: BorderSide(color: isDarkMode ? Colors.white10 : Colors.grey.shade200),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(16.0),
+              borderSide: const BorderSide(color: Color(0xFF008080), width: 1.5),
+            ),
+            contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+          ),
+          items: ['Computer Science', 'Electrical Engineering', 'BBA'].map((String value) {
+            return DropdownMenuItem<String>(
+              value: value,
+              child: Text(value),
+            );
+          }).toList(),
+          onChanged: (newValue) => setState(() => _selectedDepartment = newValue),
         ),
+      ],
+    );
+  }
+
+  Widget _buildPublishButton(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xFF008080).withOpacity(0.3),
+            blurRadius: 20,
+            offset: const Offset(0, 10),
+          ),
+        ],
       ),
-      dropdownColor: isDarkMode ? const Color(0xFF0D1117) : Colors.white,
-      items: ['Computer Science', 'Electrical Engineering', 'BBA'].map((String value) {
-        return DropdownMenuItem<String>(
-          value: value,
-          child: Text(value, style: TextStyle(color: isDarkMode ? Colors.white : Colors.black)),
-        );
-      }).toList(),
-      onChanged: (newValue) => setState(() => _selectedDepartment = newValue),
+      child: ElevatedButton(
+        onPressed: _isLoading ? null : _publishEvent,
+        style: ElevatedButton.styleFrom(
+          backgroundColor: const Color(0xFF008080),
+          foregroundColor: Colors.white,
+          padding: const EdgeInsets.symmetric(vertical: 18),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          elevation: 0,
+        ),
+        child: _isLoading
+            ? const SizedBox(height: 24, width: 24, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2.5))
+            : const Text('Publish Event', 
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, letterSpacing: 0.5)),
+      ),
     );
   }
 }

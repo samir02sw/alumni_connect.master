@@ -141,147 +141,124 @@ class _DocumentRequestPageState extends State<DocumentRequestPage> {
   Widget _buildForm(BuildContext context) {
     final theme = Theme.of(context);
     final isDarkMode = theme.brightness == Brightness.dark;
-    return Form(
-      key: _formKey,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text('Document Type', style: TextStyle(fontSize: 14, color: isDarkMode ? Colors.white70 : Colors.black54)),
-          const SizedBox(height: 8),
-          _buildDropdown(context),
-          const SizedBox(height: 16),
-          Text('Full Name', style: TextStyle(fontSize: 14, color: isDarkMode ? Colors.white70 : Colors.black54)),
-          const SizedBox(height: 8),
-          TextFormField(
-            controller: _fullNameController,
-            style: TextStyle(color: theme.textTheme.bodyLarge?.color),
-            inputFormatters: [
-              FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z\s]')),
-            ],
-            decoration: InputDecoration(
-              prefixIcon: Icon(Icons.person_outline, color: isDarkMode ? Colors.white54 : Colors.black54),
-              hintText: 'Enter your full name',
-              hintStyle: const TextStyle(color: Colors.grey),
-              filled: true,
-              fillColor: isDarkMode ? const Color(0xFF161B22) : const Color(0xFFF5F5F5),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(16.0),
-                borderSide: BorderSide.none,
-              ),
-              enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(16.0),
-                borderSide: const BorderSide(color: Colors.transparent),
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(16.0),
-                borderSide: BorderSide(color: theme.colorScheme.primary.withOpacity(0.5), width: 2),
-              ),
-              errorBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(16.0),
-                borderSide: const BorderSide(color: Colors.redAccent, width: 1),
-              ),
-              focusedErrorBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(16.0),
-                borderSide: const BorderSide(color: Colors.redAccent, width: 2),
-              ),
-              contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
-            ),
-            validator: (value) {
-              if (value == null || value.isEmpty) {
-                return 'Please enter your full name';
-              }
-              return null;
-            },
-          ),
-          const SizedBox(height: 16),
-          Text('Registration No', style: TextStyle(fontSize: 14, color: isDarkMode ? Colors.white70 : Colors.black54)),
-          const SizedBox(height: 8),
-          TextFormField(
-            controller: _registrationNoController,
-            style: TextStyle(color: theme.textTheme.bodyLarge?.color),
-            decoration: InputDecoration(
-              prefixIcon: Icon(Icons.description_outlined, color: isDarkMode ? Colors.white54 : Colors.black54),
-              hintText: 'Enter your registration number',
-              hintStyle: const TextStyle(color: Colors.grey),
-              filled: true,
-              fillColor: isDarkMode ? const Color(0xFF161B22) : const Color(0xFFF5F5F5),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(16.0),
-                borderSide: BorderSide.none,
-              ),
-              enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(16.0),
-                borderSide: const BorderSide(color: Colors.transparent),
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(16.0),
-                borderSide: BorderSide(color: theme.colorScheme.primary.withOpacity(0.5), width: 2),
-              ),
-              errorBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(16.0),
-                borderSide: const BorderSide(color: Colors.redAccent, width: 1),
-              ),
-              focusedErrorBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(16.0),
-                borderSide: const BorderSide(color: Colors.redAccent, width: 2),
-              ),
-              contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
-            ),
-            validator: (value) {
-              if (value == null || value.isEmpty) {
-                return 'Please enter your registration number';
-              }
-              return null;
-            },
-          ),
-          const SizedBox(height: 16),
-          Text('Reason for Request', style: TextStyle(fontSize: 14, color: isDarkMode ? Colors.white70 : Colors.black54)),
-          const SizedBox(height: 8),
-          TextFormField(
-            maxLines: 3,
-            style: TextStyle(color: theme.textTheme.bodyLarge?.color),
-            decoration: InputDecoration(
-              hintText: 'Enter a reason for your request',
-              hintStyle: const TextStyle(color: Colors.grey),
-              filled: true,
-              fillColor: isDarkMode ? const Color(0xFF161B22) : const Color(0xFFF5F5F5),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(16.0),
-                borderSide: BorderSide.none,
-              ),
-              enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(16.0),
-                borderSide: const BorderSide(color: Colors.transparent),
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(16.0),
-                borderSide: BorderSide(color: theme.colorScheme.primary.withOpacity(0.5), width: 2),
-              ),
-              contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
-            ),
-          ),
-          const SizedBox(height: 24),
-          SizedBox(
-            width: double.infinity,
-            child: ElevatedButton(
-              onPressed: _isSubmitting ? null : _submitRequest,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: theme.colorScheme.primary,
-                foregroundColor: Colors.white,
-                elevation: 8,
-                shadowColor: theme.colorScheme.primary.withAlpha(102),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                padding: const EdgeInsets.symmetric(vertical: 16),
-                minimumSize: const Size(double.infinity, 50),
-              ),
-              child: _isSubmitting
-                  ? const CircularProgressIndicator(color: Colors.white)
-                  : const Text('Submit Request', style: TextStyle(fontSize: 16, color: Colors.white, fontWeight: FontWeight.bold)),
-            ),
+    return Container(
+      padding: const EdgeInsets.all(24),
+      decoration: BoxDecoration(
+        color: isDarkMode ? const Color(0xFF161B22) : Colors.white,
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: isDarkMode ? Colors.white.withOpacity(0.05) : Colors.grey.shade100),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(isDarkMode ? 0.3 : 0.04),
+            blurRadius: 20,
+            offset: const Offset(0, 10),
           ),
         ],
+      ),
+      child: Form(
+        key: _formKey,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Document Type', 
+                style: TextStyle(
+                    fontSize: 14, 
+                    fontWeight: FontWeight.w700,
+                    color: isDarkMode ? Colors.white70 : Colors.black87)),
+            const SizedBox(height: 10),
+            _buildDropdown(context),
+            const SizedBox(height: 20),
+            Text('Full Name', 
+                style: TextStyle(
+                    fontSize: 14, 
+                    fontWeight: FontWeight.w700,
+                    color: isDarkMode ? Colors.white70 : Colors.black87)),
+            const SizedBox(height: 10),
+            TextFormField(
+              controller: _fullNameController,
+              style: TextStyle(color: theme.textTheme.bodyLarge?.color, fontSize: 15),
+              inputFormatters: [
+                FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z\s]')),
+              ],
+              decoration: InputDecoration(
+                prefixIcon: Icon(Icons.person_outline_rounded, 
+                    color: const Color(0xFF008080).withOpacity(0.5)),
+                hintText: 'Enter your full name',
+                hintStyle: const TextStyle(color: Colors.grey, fontSize: 14),
+                filled: true,
+                fillColor: isDarkMode ? Colors.black26 : Colors.grey.shade50,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(16.0),
+                  borderSide: BorderSide(color: isDarkMode ? Colors.white10 : Colors.grey.shade200),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(16.0),
+                  borderSide: BorderSide(color: isDarkMode ? Colors.white10 : Colors.grey.shade200),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(16.0),
+                  borderSide: const BorderSide(color: Color(0xFF008080), width: 1.5),
+                ),
+                contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+              ),
+              validator: (value) => (value == null || value.isEmpty) ? 'Required' : null,
+            ),
+            const SizedBox(height: 20),
+            Text('Registration No', 
+                style: TextStyle(
+                    fontSize: 14, 
+                    fontWeight: FontWeight.w700,
+                    color: isDarkMode ? Colors.white70 : Colors.black87)),
+            const SizedBox(height: 10),
+            TextFormField(
+              controller: _registrationNoController,
+              style: TextStyle(color: theme.textTheme.bodyLarge?.color, fontSize: 15),
+              decoration: InputDecoration(
+                prefixIcon: Icon(Icons.badge_outlined, 
+                    color: const Color(0xFF008080).withOpacity(0.5)),
+                hintText: 'Enter registration number',
+                hintStyle: const TextStyle(color: Colors.grey, fontSize: 14),
+                filled: true,
+                fillColor: isDarkMode ? Colors.black26 : Colors.grey.shade50,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(16.0),
+                  borderSide: BorderSide(color: isDarkMode ? Colors.white10 : Colors.grey.shade200),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(16.0),
+                  borderSide: BorderSide(color: isDarkMode ? Colors.white10 : Colors.grey.shade200),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(16.0),
+                  borderSide: const BorderSide(color: Color(0xFF008080), width: 1.5),
+                ),
+                contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+              ),
+              validator: (value) => (value == null || value.isEmpty) ? 'Required' : null,
+            ),
+            const SizedBox(height: 24),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                onPressed: _isSubmitting ? null : _submitRequest,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFF008080),
+                  foregroundColor: Colors.white,
+                  elevation: 6,
+                  shadowColor: const Color(0xFF008080).withOpacity(0.4),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  padding: const EdgeInsets.symmetric(vertical: 18),
+                ),
+                child: _isSubmitting
+                    ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
+                    : const Text('Submit Request', 
+                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, letterSpacing: 0.5)),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -289,22 +266,27 @@ class _DocumentRequestPageState extends State<DocumentRequestPage> {
   Widget _buildDropdown(BuildContext context) {
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12.0),
+      padding: const EdgeInsets.symmetric(horizontal: 16.0),
       decoration: BoxDecoration(
-        color: isDarkMode ? const Color(0xFF161B22) : Colors.white,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: isDarkMode ? Colors.white10 : Colors.transparent),
+        color: isDarkMode ? Colors.black26 : Colors.grey.shade50,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: isDarkMode ? Colors.white10 : Colors.grey.shade200),
       ),
       child: DropdownButtonHideUnderline(
         child: DropdownButton<String>(
           value: _selectedDocumentType,
           isExpanded: true,
           dropdownColor: isDarkMode ? const Color(0xFF0D1117) : Colors.white,
+          borderRadius: BorderRadius.circular(16),
           items: <String>['Transcript', 'Degree', 'Other']
               .map<DropdownMenuItem<String>>((String value) {
             return DropdownMenuItem<String>(
               value: value,
-              child: Text(value, style: TextStyle(color: isDarkMode ? Colors.white : Colors.black87)),
+              child: Text(value, 
+                  style: TextStyle(
+                      color: isDarkMode ? Colors.white : Colors.black87,
+                      fontWeight: FontWeight.w600,
+                      fontSize: 15)),
             );
           }).toList(),
           onChanged: (String? newValue) {
@@ -312,7 +294,7 @@ class _DocumentRequestPageState extends State<DocumentRequestPage> {
               _selectedDocumentType = newValue!;
             });
           },
-          icon: const Icon(Icons.arrow_drop_down, color: Color(0xFF008080)),
+          icon: const Icon(Icons.keyboard_arrow_down_rounded, color: Color(0xFF008080)),
         ),
       ),
     );
@@ -376,41 +358,67 @@ class _DocumentRequestPageState extends State<DocumentRequestPage> {
   }
 
   Widget _buildHistoryCard(BuildContext context, String title, String subtitle, String status, Color statusBgColor, Color statusTextColor) {
-    final theme = Theme.of(context);
-    final isDarkMode = theme.brightness == Brightness.dark;
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
     return Container(
-      margin: const EdgeInsets.only(bottom: 12),
+      margin: const EdgeInsets.only(bottom: 16),
       decoration: BoxDecoration(
         color: isDarkMode ? const Color(0xFF161B22) : Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: isDarkMode ? Colors.white.withOpacity(0.05) : Colors.grey.shade100),
         boxShadow: [
           BoxShadow(
-            color: theme.colorScheme.primary.withOpacity(0.05),
+            color: Colors.black.withOpacity(isDarkMode ? 0.3 : 0.04),
             blurRadius: 20,
-            offset: const Offset(0, 4),
+            offset: const Offset(0, 10),
           ),
         ],
       ),
       child: Padding(
-        padding: const EdgeInsets.all(16.0),
+        padding: const EdgeInsets.all(18.0),
         child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(title, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: isDarkMode ? Colors.white : Colors.black87)),
-                const SizedBox(height: 4),
-                Text(subtitle, style: TextStyle(color: isDarkMode ? Colors.white70 : Colors.black54, fontSize: 14)),
-              ],
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: statusTextColor.withOpacity(0.1),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                status.toUpperCase() == 'COMPLETED' ? Icons.check_circle_outline_rounded : Icons.pending_actions_rounded,
+                color: statusTextColor,
+                size: 24,
+              ),
+            ),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title, 
+                      style: TextStyle(
+                          fontWeight: FontWeight.w800, 
+                          fontSize: 16, 
+                          color: isDarkMode ? Colors.white : Colors.black87)),
+                  const SizedBox(height: 4),
+                  Text(subtitle, 
+                      style: TextStyle(
+                          color: isDarkMode ? Colors.white30 : Colors.grey.shade500, 
+                          fontWeight: FontWeight.w600,
+                          fontSize: 12)),
+                ],
+              ),
             ),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
               decoration: BoxDecoration(
                 color: statusBgColor,
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(10),
               ),
-              child: Text(status, style: TextStyle(color: statusTextColor, fontWeight: FontWeight.bold, fontSize: 12)),
+              child: Text(status, 
+                  style: TextStyle(
+                      color: statusTextColor, 
+                      fontWeight: FontWeight.w800, 
+                      fontSize: 10)),
             )
           ],
         ),

@@ -100,55 +100,80 @@ class _ExperiencesPageState extends State<ExperiencesPage> {
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        title: const Text('Experiences', style: TextStyle(fontWeight: FontWeight.bold)),
+        title: const Text('Experiences', style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: -0.5)),
         centerTitle: true,
+        backgroundColor: Colors.transparent,
+        elevation: 0,
       ),
       backgroundColor: theme.scaffoldBackgroundColor,
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
             child: _buildSearchBar(context),
           ),
-          const SizedBox(height: 16),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+            padding: const EdgeInsets.only(bottom: 16.0),
             child: _buildFilterChips(context),
           ),
-          const SizedBox(height: 16),
           Expanded(
-            child: ListView(
+            child: ListView.builder(
               padding: const EdgeInsets.symmetric(horizontal: 16.0),
-              children: _experiences.map((experience) => _buildExperienceCard(
-                    context,
-                    author: experience['author']!,
-                    classInfo: experience['classInfo']!,
-                    timeAgo: experience['timeAgo']!,
-                    avatarUrl: experience['avatarUrl']!,
-                    title: experience['title']!,
-                    content: experience['content']!,
-                    imageUrl: experience['imageUrl'],
-                    likes: experience['likes']!,
-                    comments: experience['comments']!,
-                  )).toList(),
+              itemCount: _experiences.length,
+              itemBuilder: (context, index) {
+                final experience = _experiences[index];
+                return _buildExperienceCard(
+                  context,
+                  author: experience['author']!,
+                  classInfo: experience['classInfo']!,
+                  timeAgo: experience['timeAgo']!,
+                  avatarUrl: experience['avatarUrl']!,
+                  title: experience['title']!,
+                  content: experience['content']!,
+                  imageUrl: experience['imageUrl'],
+                  likes: experience['likes']!,
+                  comments: experience['comments']!,
+                );
+              },
             ),
           ),
         ],
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () async {
-          final newExperience = await Navigator.push(
-            context,
-            MaterialPageRoute(builder: (context) => const AddExperiencePage()),
-          );
-          if (newExperience != null) {
-            final Map<String, String?> safeExperience = Map<String, String?>.from(newExperience as Map);
-            _addExperience(safeExperience);
-          }
-        },
-        backgroundColor: const Color(0xFF008080),
-        child: const Icon(Icons.add, color: Colors.white),
+      floatingActionButton: Container(
+        height: 60,
+        width: 60,
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(
+            colors: [Color(0xFF008080), Color(0xFF00BFB2)],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
+          borderRadius: BorderRadius.circular(18),
+          boxShadow: [
+            BoxShadow(
+              color: const Color(0xFF008080).withOpacity(0.4),
+              blurRadius: 15,
+              offset: const Offset(0, 8),
+            ),
+          ],
+        ),
+        child: FloatingActionButton(
+          onPressed: () async {
+            final newExperience = await Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const AddExperiencePage()),
+            );
+            if (newExperience != null) {
+              final Map<String, String?> safeExperience = Map<String, String?>.from(newExperience as Map);
+              _addExperience(safeExperience);
+            }
+          },
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+          child: const Icon(Icons.add_rounded, color: Colors.white, size: 30),
+        ),
       ),
       bottomNavigationBar: MyBottomNavigationBar(
         selectedIndex: _selectedIndex,
@@ -158,29 +183,41 @@ class _ExperiencesPageState extends State<ExperiencesPage> {
   }
 
   Widget _buildSearchBar(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDarkMode = theme.brightness == Brightness.dark;
-    return TextField(
-      style: TextStyle(color: theme.textTheme.bodyLarge?.color),
-      decoration: InputDecoration(
-        hintText: 'Search experiences, people...',
-        hintStyle: const TextStyle(color: Colors.grey),
-        prefixIcon: const Icon(Icons.search, color: Colors.grey),
-        filled: true,
-        fillColor: isDarkMode ? const Color(0xFF161B22) : const Color(0xFFF5F5F5),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16.0),
-          borderSide: BorderSide.none,
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+    return Container(
+      decoration: BoxDecoration(
+        color: isDarkMode ? const Color(0xFF161B22) : Colors.white,
+        borderRadius: BorderRadius.circular(18),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.03),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: TextField(
+        style: TextStyle(color: isDarkMode ? Colors.white : Colors.black87),
+        decoration: InputDecoration(
+          hintText: 'Search experiences, people...',
+          hintStyle: TextStyle(color: isDarkMode ? Colors.white24 : Colors.grey.shade400, fontSize: 14),
+          prefixIcon: Icon(Icons.search_rounded, color: isDarkMode ? Colors.white30 : Colors.grey.shade400),
+          filled: true,
+          fillColor: Colors.transparent,
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(18.0),
+            borderSide: BorderSide(color: isDarkMode ? Colors.white10 : Colors.grey.shade100),
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(18.0),
+            borderSide: BorderSide(color: isDarkMode ? Colors.white10 : Colors.grey.shade100),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(18.0),
+            borderSide: const BorderSide(color: Color(0xFF008080), width: 1.5),
+          ),
+          contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
         ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16.0),
-          borderSide: const BorderSide(color: Colors.transparent),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16.0),
-          borderSide: BorderSide(color: theme.colorScheme.primary.withOpacity(0.5), width: 2),
-        ),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
       ),
     );
   }
@@ -189,55 +226,72 @@ class _ExperiencesPageState extends State<ExperiencesPage> {
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Row(
         children: [
-          ActionChip(
-            avatar: Icon(Icons.filter_list, color: isDarkMode ? Colors.white70 : Colors.black54),
-            label: Text('Filter', style: TextStyle(color: isDarkMode ? Colors.white70 : Colors.black54)),
-            onPressed: () {},
-            backgroundColor: isDarkMode ? const Color(0xFF161B22) : Colors.white,
-            shape: StadiumBorder(side: BorderSide(color: isDarkMode ? Colors.white10 : Colors.grey.shade300)),
-          ),
-          const SizedBox(width: 8),
-          ChoiceChip(
-            label: const Text('Latest'),
-            selected: true,
-            onSelected: (bool selected) {},
-            selectedColor: const Color(0xFF008080).withAlpha(40),
-            labelStyle: const TextStyle(color: Color(0xFF008080), fontWeight: FontWeight.bold),
-            shape: const StadiumBorder(),
-          ),
-          const SizedBox(width: 8),
-          ChoiceChip(
-            label: Text('Career', style: TextStyle(color: isDarkMode ? Colors.white70 : Colors.black54)),
-            selected: false,
-            onSelected: (bool selected) {
-              if (selected) {
-                 Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => const CareerMentorshipPage(initialTabIndex: 0)),
-                );
-              }
-            },
-            backgroundColor: isDarkMode ? const Color(0xFF161B22) : Colors.white,
-            shape: const StadiumBorder(),
-          ),
-          const SizedBox(width: 8),
-          ChoiceChip(
-            label: Text('Mentorship', style: TextStyle(color: isDarkMode ? Colors.white70 : Colors.black54)),
-            selected: false,
-            onSelected: (bool selected) {
-              if (selected) {
-                 Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => const CareerMentorshipPage(initialTabIndex: 1)),
-                );
-              }
-            },
-            backgroundColor: isDarkMode ? const Color(0xFF161B22) : Colors.white,
-            shape: const StadiumBorder(),
-          ),
+          _buildFilterBtn(Icons.tune_rounded, 'Filter', isDarkMode),
+          const SizedBox(width: 12),
+          _buildChoiceChip('Latest', true, isDarkMode),
+          const SizedBox(width: 10),
+          _buildChoiceChip('Career', false, isDarkMode, onTap: () {
+            Navigator.push(context, MaterialPageRoute(builder: (context) => const CareerMentorshipPage(initialTabIndex: 0)));
+          }),
+          const SizedBox(width: 10),
+          _buildChoiceChip('Mentorship', false, isDarkMode, onTap: () {
+            Navigator.push(context, MaterialPageRoute(builder: (context) => const CareerMentorshipPage(initialTabIndex: 1)));
+          }),
         ],
+      ),
+    );
+  }
+
+  Widget _buildFilterBtn(IconData icon, String label, bool isDarkMode) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      decoration: BoxDecoration(
+        color: isDarkMode ? const Color(0xFF161B22) : Colors.white,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: isDarkMode ? Colors.white10 : Colors.grey.shade200),
+      ),
+      child: Row(
+        children: [
+          Icon(icon, size: 18, color: isDarkMode ? Colors.white70 : Colors.black87),
+          const SizedBox(width: 8),
+          Text(label, style: TextStyle(color: isDarkMode ? Colors.white70 : Colors.black87, fontWeight: FontWeight.w700, fontSize: 13)),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildChoiceChip(String label, bool isSelected, bool isDarkMode, {VoidCallback? onTap}) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+        decoration: BoxDecoration(
+          color: isSelected 
+              ? const Color(0xFF008080) 
+              : (isDarkMode ? const Color(0xFF161B22) : Colors.white),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(
+            color: isSelected ? const Color(0xFF008080) : (isDarkMode ? Colors.white10 : Colors.grey.shade200)
+          ),
+          boxShadow: isSelected ? [
+            BoxShadow(
+              color: const Color(0xFF008080).withOpacity(0.3),
+              blurRadius: 8,
+              offset: const Offset(0, 4),
+            )
+          ] : null,
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            color: isSelected ? Colors.white : (isDarkMode ? Colors.white70 : Colors.black54),
+            fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
+            fontSize: 13,
+          ),
+        ),
       ),
     );
   }
@@ -255,65 +309,118 @@ class _ExperiencesPageState extends State<ExperiencesPage> {
     required String likes,
     required String comments,
   }) {
-    final theme = Theme.of(context);
-    final isDarkMode = theme.brightness == Brightness.dark;
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
     return Container(
-      margin: const EdgeInsets.only(bottom: 16),
+      margin: const EdgeInsets.only(bottom: 24),
       decoration: BoxDecoration(
         color: isDarkMode ? const Color(0xFF161B22) : Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(28),
         boxShadow: [
           BoxShadow(
-            color: theme.colorScheme.primary.withOpacity(0.05),
-            blurRadius: 20,
-            offset: const Offset(0, 4),
+            color: Colors.black.withOpacity(isDarkMode ? 0.4 : 0.05),
+            blurRadius: 25,
+            offset: const Offset(0, 12),
           ),
         ],
       ),
-      child: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
+            child: Row(
               children: [
-                CircleAvatar(
-                  radius: 20,
-                  backgroundImage: NetworkImage(avatarUrl),
+                Container(
+                  padding: const EdgeInsets.all(2),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(color: const Color(0xFF008080).withOpacity(0.3), width: 1.5),
+                  ),
+                  child: CircleAvatar(
+                    radius: 24,
+                    backgroundImage: NetworkImage(avatarUrl),
+                  ),
                 ),
-                const SizedBox(width: 12),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(author, style: TextStyle(fontWeight: FontWeight.bold, color: isDarkMode ? Colors.white : Colors.black87)),
-                    Text(classInfo, style: const TextStyle(color: Colors.grey, fontSize: 12)),
-                  ],
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(author, 
+                          style: TextStyle(
+                              fontWeight: FontWeight.w900, 
+                              fontSize: 16,
+                              letterSpacing: -0.3,
+                              color: isDarkMode ? Colors.white : Colors.black87)),
+                      Text(classInfo, 
+                          style: TextStyle(
+                              color: isDarkMode ? Colors.white30 : Colors.grey.shade500, 
+                              fontWeight: FontWeight.w700,
+                              fontSize: 11)),
+                    ],
+                  ),
                 ),
-                const Spacer(),
-                Text(timeAgo, style: const TextStyle(color: Colors.grey, fontSize: 12)),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  decoration: BoxDecoration(
+                    color: isDarkMode ? Colors.white.withOpacity(0.05) : Colors.grey.shade50,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Text(timeAgo, 
+                      style: TextStyle(
+                          color: isDarkMode ? Colors.white38 : Colors.grey.shade600, 
+                          fontWeight: FontWeight.w800,
+                          fontSize: 10)),
+                ),
               ],
             ),
-            const SizedBox(height: 16),
-            Text(title, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: isDarkMode ? Colors.white : Colors.black87)),
-            const SizedBox(height: 8),
-            Text(content, style: TextStyle(color: isDarkMode ? Colors.white70 : Colors.black54)),
-            if (imageUrl != null) ...[
-              const SizedBox(height: 16),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(12),
-                child: kIsWeb 
-                    ? Image.network(imageUrl) 
-                    : (imageUrl.startsWith('http') ? Image.network(imageUrl) : Image.file(File(imageUrl))),
-              ),
-            ],
-            const SizedBox(height: 16),
-            Row(
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Icon(Icons.thumb_up_alt_outlined, size: 20, color: Colors.grey),
-                const SizedBox(width: 4),
-                Text(likes, style: const TextStyle(color: Colors.grey)),
-                const SizedBox(width: 16),
-                GestureDetector(
+                Text(title, 
+                    style: TextStyle(
+                        fontSize: 20, 
+                        fontWeight: FontWeight.w900, 
+                        height: 1.2,
+                        letterSpacing: -0.6,
+                        color: isDarkMode ? Colors.white : Colors.black87)),
+                const SizedBox(height: 12),
+                Text(content, 
+                    style: TextStyle(
+                        color: isDarkMode ? Colors.white60 : Colors.grey.shade700, 
+                        height: 1.6,
+                        fontSize: 14.5)),
+              ],
+            ),
+          ),
+          if (imageUrl != null) ...[
+            const SizedBox(height: 16),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(22),
+                child: AspectRatio(
+                  aspectRatio: 1.8,
+                  child: kIsWeb 
+                      ? Image.network(imageUrl, fit: BoxFit.cover) 
+                      : (imageUrl.startsWith('http') 
+                          ? Image.network(imageUrl, fit: BoxFit.cover) 
+                          : Image.file(File(imageUrl), fit: BoxFit.cover)),
+                ),
+              ),
+            ),
+          ],
+          const SizedBox(height: 12),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
+            child: Row(
+              children: [
+                _buildModernAction(Icons.favorite_rounded, likes, isDarkMode),
+                const SizedBox(width: 8),
+                _buildModernAction(Icons.chat_bubble_rounded, comments, isDarkMode, 
                   onTap: () {
                     Navigator.push(
                       context,
@@ -327,19 +434,42 @@ class _ExperiencesPageState extends State<ExperiencesPage> {
                         ),
                       ),
                     );
-                  },
-                  child: Row(
-                    children: [
-                      const Icon(Icons.comment_outlined, size: 20, color: Colors.grey),
-                      const SizedBox(width: 4),
-                      Text(comments, style: const TextStyle(color: Colors.grey)),
-                    ],
-                  ),
+                  }
                 ),
                 const Spacer(),
-                const Icon(Icons.bookmark_border, size: 20, color: Colors.grey),
+                IconButton(
+                  onPressed: () {},
+                  icon: Icon(Icons.bookmark_rounded, 
+                      color: isDarkMode ? Colors.white12 : Colors.grey.shade300, size: 24),
+                ),
               ],
             ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildModernAction(IconData icon, String count, bool isDarkMode, {VoidCallback? onTap}) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(12),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        decoration: BoxDecoration(
+          color: isDarkMode ? Colors.white.withOpacity(0.03) : Colors.grey.shade50,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: isDarkMode ? Colors.white10 : Colors.grey.shade200),
+        ),
+        child: Row(
+          children: [
+            Icon(icon, size: 18, color: const Color(0xFF008080)),
+            const SizedBox(width: 8),
+            Text(count, 
+                style: TextStyle(
+                    color: isDarkMode ? Colors.white54 : Colors.grey.shade700, 
+                    fontWeight: FontWeight.w800,
+                    fontSize: 13)),
           ],
         ),
       ),
