@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "205011064460",
+    "project_id": "alumini-app-e79e1",
+    "storage_bucket": "alumini-app-e79e1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:205011064460:android:f4caa82cf3e506542c8da9",
+        "android_client_info": {
+          "package_name": "com.example.alumini_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBzyZB_EGZqXo0j595SgZclSAs0SbNNdjk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:205011064460:android:334fc3dba89fd1552c8da9",
+        "android_client_info": {
+          "package_name": "com.example.alumni_connect"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBzyZB_EGZqXo0j595SgZclSAs0SbNNdjk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
