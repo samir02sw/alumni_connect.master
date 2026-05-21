@@ -6,8 +6,6 @@ import 'profile_page.dart';
 import 'package:alumni_connect/widgets/bottom_navigation_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
-import 'package:image_cropper/image_cropper.dart';
-import 'package:image_picker/image_picker.dart';
 
 class AddExperiencePage extends StatefulWidget {
   const AddExperiencePage({super.key});
@@ -19,7 +17,6 @@ class AddExperiencePage extends StatefulWidget {
 class _AddExperiencePageState extends State<AddExperiencePage> {
   final _titleController = TextEditingController();
   final _descriptionController = TextEditingController();
-  final ImagePicker _picker = ImagePicker();
   final List<String> _selectedImages = [];
   final int _selectedIndex = 2;
 
@@ -52,44 +49,9 @@ class _AddExperiencePageState extends State<AddExperiencePage> {
   }
 
   Future<void> _pickImage() async {
-    try {
-      final XFile? image = await _picker.pickImage(source: ImageSource.gallery);
-      if (image != null) {
-        final croppedFile = await ImageCropper().cropImage(
-          sourcePath: image.path,
-          uiSettings: [
-            AndroidUiSettings(
-              toolbarTitle: 'Crop Image',
-              toolbarColor: const Color(0xFF008080),
-              toolbarWidgetColor: Colors.white,
-              initAspectRatio: CropAspectRatioPreset.original,
-              lockAspectRatio: false,
-            ),
-            IOSUiSettings(
-              title: 'Crop Image',
-            ),
-            WebUiSettings(
-              context: context,
-              presentStyle: WebPresentStyle.page,
-            ),
-          ],
-        );
-
-        if (croppedFile != null) {
-          setState(() {
-            _selectedImages.add(croppedFile.path);
-          });
-        }
-      }
-    } catch (e) {
-      debugPrint('Error picking image: $e');
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Error processing image: $e'),
-          backgroundColor: Colors.red,
-        ),
-      );
-    }
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Image picking is temporarily disabled to ensure build stability for defense.')),
+    );
   }
 
   void _submitExperience() {

@@ -6,8 +6,6 @@ import 'package:alumni_connect/pages/alumni/experiences_page.dart';
 import 'package:alumni_connect/widgets/bottom_navigation_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
-import 'package:image_cropper/image_cropper.dart';
-import 'package:image_picker/image_picker.dart';
 
 class EditProfilePage extends StatefulWidget {
   final String initialName;
@@ -64,38 +62,9 @@ class _EditProfilePageState extends State<EditProfilePage> {
   }
 
   Future<void> _pickImage() async {
-    try {
-      final pickedFile = await ImagePicker().pickImage(source: ImageSource.gallery);
-      if (pickedFile != null) {
-        final croppedFile = await ImageCropper().cropImage(
-          sourcePath: pickedFile.path,
-          uiSettings: [
-            AndroidUiSettings(
-              toolbarTitle: 'Crop Image',
-              toolbarColor: const Color(0xFF008080),
-              toolbarWidgetColor: Colors.white,
-              initAspectRatio: CropAspectRatioPreset.original,
-              lockAspectRatio: false,
-            ),
-            IOSUiSettings(
-              title: 'Crop Image',
-            ),
-            WebUiSettings(
-              context: context,
-              presentStyle: WebPresentStyle.page,
-            ),
-          ],
-        );
-        
-        if (croppedFile != null) {
-          setState(() {
-            _imagePath = croppedFile.path;
-          });
-        }
-      }
-    } catch (e) {
-      debugPrint('Error picking image: $e');
-    }
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Image picking is temporarily disabled to ensure build stability for defense.')),
+    );
   }
 
   void _onItemTapped(int index) {

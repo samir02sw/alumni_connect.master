@@ -39,9 +39,6 @@ dependencies:
   cloud_firestore: ^6.4.1
   provider: ^6.1.5+1
   intl: ^0.20.2
-  image_cropper: ^12.2.1
-  image_picker: ^1.2.2
-
 dev_dependencies:
   flutter_test:
     sdk: flutter
